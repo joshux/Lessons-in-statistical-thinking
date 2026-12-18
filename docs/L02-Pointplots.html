@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.55">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>2&nbsp; Data graphics – Lessons in Statistical Thinking</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -21,8 +27,9 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -33,7 +40,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
   { counter-reset: source-line 0; }
@@ -66,15 +73,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <link href="./L03-Variation-and-distribution.html" rel="next">
 <link href="./L01-Data-frames.html" rel="prev">
-<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ff6572ca378c661b1f8afbb4965c2d8e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -105,18 +114,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
-<link href="site_libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
-<script src="site_libs/htmlwidgets-1.6.2/htmlwidgets.js"></script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
 <link href="site_libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
-<script src="site_libs/datatables-binding-0.24/datatables.js"></script>
+
+<script src="site_libs/datatables-binding-0.34.0/datatables.js"></script>
+
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
-<link href="site_libs/dt-core-1.11.3/css/jquery.dataTables.min.css" rel="stylesheet">
-<link href="site_libs/dt-core-1.11.3/css/jquery.dataTables.extra.css" rel="stylesheet">
-<script src="site_libs/dt-core-1.11.3/js/jquery.dataTables.min.js"></script>
-<link href="site_libs/crosstalk-1.2.0/css/crosstalk.min.css" rel="stylesheet">
-<script src="site_libs/crosstalk-1.2.0/js/crosstalk.min.js"></script>
+
+<link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+
+<link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+
+<script src="site_libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/editor/editor.main.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   
 <style type="text/css">
 .monaco-editor pre {
@@ -156,43 +175,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   color: #0d9c29
 }
 
-.qwebr-output-code-stdout {
+body.quarto-light .qwebr-output-code-stdout {
   color: #111;
+}
+
+body.quarto-dark .qwebr-output-code-stdout {
+  color: #EEE;
 }
 
 .qwebr-output-code-stderr {
   color: #db4133;
 }
 
-.qwebr-editor {
+body.quarto-light .qwebr-editor {
   border: 1px solid #EEEEEE;
 }
 
-.qwebr-editor-toolbar {
+body.quarto-light .qwebr-editor-toolbar {
   background-color: #EEEEEE;
   padding: 0.2rem 0.5rem;
 }
 
+body.quarto-dark .qwebr-editor {
+  border: 1px solid #111;
+}
+
+body.quarto-dark .qwebr-editor-toolbar {
+  background-color: #111;
+  padding: 0.2rem 0.5rem;
+}
+
 .qwebr-button {
-  background-color: #EEEEEE;
   display: inline-block;
   font-weight: 400;
   line-height: 1;
   text-decoration: none;
   text-align: center;
-  color: #000;
-  border-color: #dee2e6;
-  border: 1px solid rgba(0,0,0,0);
   padding: 0.375rem 0.75rem;
   font-size: .9rem;
   border-radius: 0.25rem;
   transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
 }
 
-.qwebr-button:hover {
+body.quarto-light .qwebr-button {
+  background-color: #EEEEEE;
+  color: #000;
+  border-color: #dee2e6;
+  border: 1px solid rgba(0,0,0,0);
+}
+
+body.quarto-dark .qwebr-button {
+  background-color: #111;
+  color: #EEE;
+  border-color: #dee2e6;
+  border: 1px solid rgba(0,0,0,0);
+}
+
+body.quarto-light .qwebr-button:hover {
   color: #000;
   background-color: #d9dce0;
   border-color: #c8ccd0;
+}
+
+body.quarto-dark .qwebr-button:hover {
+  color: #d9dce0;
+  background-color: #323232;
+  border-color: #d9dce0;
 }
 
 .qwebr-button:disabled,.qwebr-button.disabled,fieldset:disabled .qwebr-button {
@@ -208,6 +256,91 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   color: #696969;
 }
 
+/* Style the code highlight lines */
+body.quarto-light .qwebr-editor-highlight-line {
+  background-color: lightblue;
+}
+
+body.quarto-dark .qwebr-editor-highlight-line {
+  background-color: darkblue;
+}
+
+/* Style the modal pop-up */
+
+/* The Modal (background) */
+.qwebr-modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+  padding-top: 60px;
+}
+
+/* Modal Content */
+.qwebr-modal-content {
+  background-color: #fefefe;
+  margin: 5% auto; /* 15% from the top and centered */
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%; /* Could be more or less, depending on screen size */
+}
+
+.qwebr-modal-content-code {
+  max-height: 50vh;
+  min-height: 5vh;
+  overflow: scroll;
+  border: 1px solid #888;
+}
+
+/* The Close Button */
+.qwebr-modal-close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.qwebr-modal-close:hover,
+.qwebr-modal-close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.qwebr-download-btn {
+  margin-top: 10px;
+  text-decoration: none !important;
+}
+
+/* Styling to download image that is created */
+
+.qwebr-canvas-image {
+  position: relative;
+  display: inline-block;
+  margin: 10px;
+}
+
+.qwebr-canvas-image-download-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: none;
+}
+
+figure:hover .qwebr-canvas-image-download-btn {
+  display: block;
+}
 
 /* Custom styling for RevealJS Presentations*/
 
@@ -219,7 +352,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   max-height: 100%;
   margin: 0;
   padding: 0;
-} 
+}
 
 /* Provide space to entries */
 .reveal div.qwebr-output-code-area pre div {
@@ -232,8 +365,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   display: contents;
 }
 
-.reveal pre div code.qwebr-output-code-stdout {
+body.reveal.quarto-light pre div code.qwebr-output-code-stdout {
   color: #111;
+}
+
+body.reveal.quarto-dark pre div code.qwebr-output-code-stdout {
+  color: #EEEEEE;
 }
 
 .reveal pre div code.qwebr-output-code-stderr {
@@ -242,16 +379,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 /* Create a border around console and output (does not effect graphs) */
-.reveal div.qwebr-console-area {
+body.reveal.quarto-light div.qwebr-console-area {
   border: 1px solid #EEEEEE;
   box-shadow: 2px 2px 10px #EEEEEE;
 }
+
+body.reveal.quarto-dark div.qwebr-console-area {
+  border: 1px solid #111;
+  box-shadow: 2px 2px 10px #111;
+}
+
 
 /* Cap output height and allow text to scroll */
 /* TODO: Is there a better way to fit contents/max it parallel to the monaco editor size? */
 .reveal div.qwebr-output-code-area pre {
   max-height: 400px;
   overflow: scroll;
+}
+
+iframe.qwebr-output-code-browse {
+  width: 100%;
+
+  /*
+    TODO: How to make the height automatic according to the widget size,
+    or respect the quarto code block options?
+  */
+  min-height: 500px;
 }
 
 </style>
@@ -262,7 +415,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 globalThis.qwebrInstallRPackagesList = ['ggplot2', 'dplyr', 'LSTbook', 'ggformula', 'mosaicData', 'moderndive', 'palmerpenguins', 'babynames', 'knitr', 'rmarkdown', 'stringdist'];
 
 // Specify possible locations to search for the repository
-globalThis.qwebrPackageRepoURLS = ['https://dtkaplan.r-universe.dev', 'https://repo.r-wasm.org/'];
+globalThis.qwebrPackageRepoURLS = ['https://repo.r-wasm.org', 'https://dtkaplan.r-universe.dev', 'https://repo.r-wasm.org/'];
 
 // Check to see if we have an empty array, if we do set to skip the installation.
 globalThis.qwebrSetupRPackages = !(qwebrInstallRPackagesList.indexOf("") !== -1);
@@ -274,20 +427,24 @@ globalThis.qwebrShowHeaderMessage = false;
 
 // Describe the webR settings that should be used
 globalThis.qwebrCustomizedWebROptions = {
-  "baseURL": "https://webr.r-wasm.org/v0.3.1/",
+  "baseURL": "https://webr.r-wasm.org/v0.6.1/",
   "serviceWorkerUrl": "",
   "homedir": "/home/web_user", 
   "channelType": "ChannelType.Automatic"
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"code":"Anthro_F |> point_plot(Wrist ~ Ankle)","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-1","message":"true","comment":""},"id":1},{"code":"Anthro_F |> \n  point_plot(..vert.. ~ ..horiz..)","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-2","message":"true","comment":""},"id":2},{"code":"Galton |> point_plot(..tilde.expression..)","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-3","message":"true","comment":""},"id":3},{"code":"Births2022 |>\n  point_plot( ..tilde.expression.. )","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-4","message":"true","comment":""},"id":4},{"code":"Penguins |> \n  point_plot(\n    mass ~ sex + species + bill_length\n    )","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-5","message":"true","comment":""},"id":5},{"code":"Anthro_F |> point_plot(Wrist ~ Ankle)","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-6","message":"true","comment":""},"id":6},{"code":"Whickham |>\n  point_plot( .tilde.expression. )","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-7","message":"true","comment":""},"id":7},{"code":"Anthro_F |>\n  point_plot( .tilde.expression. )","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-8","message":"true","comment":""},"id":8},{"code":"Clock_auction |>\n  point_plot(price ~ bidders + age)","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-9","message":"true","comment":""},"id":9},{"code":"Births2022 |> \n  point_plot(weight ~ duration)","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-10","message":"true","comment":""},"id":10},{"code":"Births2022 |> count(plurality)","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-11","message":"true","comment":""},"id":11},{"code":"Births2022 |> \n  filter(plurality <= 2) |>   # ignore the triplets\n  point_plot(weight ~ duration + plurality,\n  jitter = \"x\", point_ink = 0.5\n  )","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-12","message":"true","comment":""},"id":12}];
+globalThis.qwebrCellDetails = [{"code":"Anthro_F |> point_plot(Wrist ~ Ankle)","id":1,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"Anthro_F |> \n  point_plot(..vert.. ~ ..horiz..)","id":2,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-2","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"Galton |> point_plot(..tilde.expression..)","id":3,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-3","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"Births2022 |>\n  point_plot( ..tilde.expression.. )","id":4,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-4","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"Penguins |> \n  point_plot(\n    mass ~ sex + species + bill_length\n    )","id":5,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-5","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"Clock_auction |>\n  point_plot(price ~ bidders + age)","id":6,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-6","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"Births2022 |> \n  point_plot(weight ~ duration)","id":7,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-7","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"Births2022 |> count(plurality)","id":8,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-8","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"Births2022 |> \n  filter(plurality <= 2) |>   # ignore the triplets\n  point_plot(weight ~ duration + plurality,\n  jitter = \"x\", point_ink = 0.5\n  )","id":9,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-9","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"Anthro_F |> point_plot(Wrist ~ Ankle)","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-6","message":"true","comment":""},"id":10},{"code":"Whickham |>\n  point_plot( .tilde.expression. )","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-7","message":"true","comment":""},"id":11},{"code":"Anthro_F |>\n  point_plot( .tilde.expression. )","options":{"editor-max-height":"","fig-width":7,"out-width":"700px","autorun":"false","results":"markup","out-height":"","warning":"true","fig-height":5,"read-only":"false","output":"true","fig-cap":"","dpi":72,"classes":"","context":"interactive","label":"unnamed-chunk-8","message":"true","comment":""},"id":12}];
 
 </script>
 <script type="module">
 // Declare startupMessageQWebR globally
 globalThis.qwebrStartupMessage = document.createElement("p");
 
+// Verify if OffScreenCanvas is supported
+globalThis.qwebrOffScreenCanvasSupport = function() {
+  return typeof OffscreenCanvas !== 'undefined'
+}
 
 // Function to set the button text
 globalThis.qwebrSetInteractiveButtonState = function(buttonText, enableCodeButton = true) {
@@ -311,15 +468,122 @@ globalThis.qwebrUpdateStatusHeader = function(message) {
     <span>${message}</span>`;
 }
 
+// Function to return true if element is found, false if not
+globalThis.qwebrCheckHTMLElementExists = function(selector) {
+  const element = document.querySelector(selector);
+  return !!element;
+}
+
+// Function that detects whether reveal.js slides are present
+globalThis.qwebrIsRevealJS = function() {
+  // If the '.reveal .slides' selector exists, RevealJS is likely present
+  return qwebrCheckHTMLElementExists('.reveal .slides');
+}
+
+// Initialize the Quarto sidebar element
+function qwebrSetupQuartoSidebar() {
+  var newSideBarDiv = document.createElement('div');
+  newSideBarDiv.id = 'quarto-margin-sidebar';
+  newSideBarDiv.className = 'sidebar margin-sidebar';
+  newSideBarDiv.style.top = '0px';
+  newSideBarDiv.style.maxHeight = 'calc(0px + 100vh)';
+
+  return newSideBarDiv;
+}
+
+// Position the sidebar in the document
+function qwebrPlaceQuartoSidebar() {
+  // Get the reference to the element with id 'quarto-document-content'
+  var referenceNode = document.getElementById('quarto-document-content');
+
+  // Create the new div element
+  var newSideBarDiv = qwebrSetupQuartoSidebar();
+
+  // Insert the new div before the 'quarto-document-content' element
+  referenceNode.parentNode.insertBefore(newSideBarDiv, referenceNode);
+}
+
+function qwebrPlaceMessageContents(content, html_location = "title-block-header", revealjs_location = "title-slide") {
+
+  // Get references to header elements
+  const headerHTML = document.getElementById(html_location);
+  const headerRevealJS = document.getElementById(revealjs_location);
+
+  // Determine where to insert the quartoTitleMeta element
+  if (headerHTML || headerRevealJS) {
+    // Append to the existing "title-block-header" element or "title-slide" div
+    (headerHTML || headerRevealJS).appendChild(content);
+  } else {
+    // If neither headerHTML nor headerRevealJS is found, insert after "webr-monaco-editor-init" script
+    const monacoScript = document.getElementById("qwebr-monaco-editor-init");
+    const header = document.createElement("header");
+    header.setAttribute("id", "title-block-header");
+    header.appendChild(content);
+    monacoScript.after(header);
+  }
+}
+
+
+
+function qwebrOffScreenCanvasSupportWarningMessage() {
+  
+  // Verify canvas is supported.
+  if(qwebrOffScreenCanvasSupport()) return;
+
+  // Create the main container div
+  var calloutContainer = document.createElement('div');
+  calloutContainer.classList.add('callout', 'callout-style-default', 'callout-warning', 'callout-titled');
+
+  // Create the header div
+  var headerDiv = document.createElement('div');
+  headerDiv.classList.add('callout-header', 'd-flex', 'align-content-center');
+
+  // Create the icon container div
+  var iconContainer = document.createElement('div');
+  iconContainer.classList.add('callout-icon-container');
+
+  // Create the icon element
+  var iconElement = document.createElement('i');
+  iconElement.classList.add('callout-icon');
+
+  // Append the icon element to the icon container
+  iconContainer.appendChild(iconElement);
+
+  // Create the title container div
+  var titleContainer = document.createElement('div');
+  titleContainer.classList.add('callout-title-container', 'flex-fill');
+  titleContainer.innerText = 'Warning: Web Browser Does Not Support Graphing!';
+
+  // Append the icon container and title container to the header div
+  headerDiv.appendChild(iconContainer);
+  headerDiv.appendChild(titleContainer);
+
+  // Create the body container div
+  var bodyContainer = document.createElement('div');
+  bodyContainer.classList.add('callout-body-container', 'callout-body');
+
+  // Create the paragraph element for the body content
+  var paragraphElement = document.createElement('p');
+  paragraphElement.innerHTML = 'This web browser does not have support for displaying graphs through the <code>quarto-webr</code> extension since it lacks an <code>OffScreenCanvas</code>. Please upgrade your web browser to one that supports <code>OffScreenCanvas</code>.';
+
+  // Append the paragraph element to the body container
+  bodyContainer.appendChild(paragraphElement);
+
+  // Append the header div and body container to the main container div
+  calloutContainer.appendChild(headerDiv);
+  calloutContainer.appendChild(bodyContainer);
+
+  // Append the main container div to the document depending on format
+  qwebrPlaceMessageContents(calloutContainer, "title-block-header"); 
+
+}
+
+
 // Function that attaches the document status message and diagnostics
 function displayStartupMessage(showStartupMessage, showHeaderMessage) {
   if (!showStartupMessage) {
     return;
   }
-
-  // Get references to header elements
-  const headerHTML = document.getElementById("title-block-header");
-  const headerRevealJS = document.getElementById("title-slide");
 
   // Create the outermost div element for metadata
   const quartoTitleMeta = document.createElement("div");
@@ -362,21 +626,298 @@ function displayStartupMessage(showStartupMessage, showHeaderMessage) {
   firstInnerDiv.appendChild(secondInnerDivContents);
   quartoTitleMeta.appendChild(firstInnerDiv);
 
-  // Determine where to insert the quartoTitleMeta element
-  if (headerHTML || headerRevealJS) {
-    // Append to the existing "title-block-header" element or "title-slide" div
-    (headerHTML || headerRevealJS).appendChild(quartoTitleMeta);
+  // Place message on webpage
+  qwebrPlaceMessageContents(quartoTitleMeta); 
+}
+
+function qwebrAddCommandHistoryModal() {
+  // Create the modal div
+  var modalDiv = document.createElement('div');
+  modalDiv.id = 'qwebr-history-modal';
+  modalDiv.className = 'qwebr-modal';
+
+  // Create the modal content div
+  var modalContentDiv = document.createElement('div');
+  modalContentDiv.className = 'qwebr-modal-content';
+
+  // Create the span for closing the modal
+  var closeSpan = document.createElement('span');
+  closeSpan.id = 'qwebr-command-history-close-btn';
+  closeSpan.className = 'qwebr-modal-close';
+  closeSpan.innerHTML = '&times;';
+
+  // Create the h1 element for the modal
+  var modalH1 = document.createElement('h1');
+  modalH1.textContent = 'R History Command Contents';
+
+  // Create an anchor element for downloading the Rhistory file 
+  var downloadLink = document.createElement('a');
+  downloadLink.href = '#';
+  downloadLink.id = 'qwebr-download-history-btn';
+  downloadLink.className = 'qwebr-download-btn';
+
+  // Create an 'i' element for the icon
+  var icon = document.createElement('i');
+  icon.className = 'bi bi-file-code';
+
+  // Append the icon to the anchor element
+  downloadLink.appendChild(icon);
+
+  // Add the text 'Download R History' to the anchor element
+  downloadLink.appendChild(document.createTextNode(' Download R History File'));
+
+  // Create the pre for command history contents
+  var commandContentsPre = document.createElement('pre');
+  commandContentsPre.id = 'qwebr-command-history-contents';
+  commandContentsPre.className = 'qwebr-modal-content-code';
+
+  // Append the close span, h1, and history contents pre to the modal content div
+  modalContentDiv.appendChild(closeSpan);
+  modalContentDiv.appendChild(modalH1);
+  modalContentDiv.appendChild(downloadLink);
+  modalContentDiv.appendChild(commandContentsPre);
+
+  // Append the modal content div to the modal div
+  modalDiv.appendChild(modalContentDiv);
+
+  // Append the modal div to the body
+  document.body.appendChild(modalDiv);
+}
+
+function qwebrRegisterRevealJSCommandHistoryModal() {
+  // Select the <ul> element inside the <div> with data-panel="Custom0"
+  let ulElement = document.querySelector('div[data-panel="Custom0"] > ul.slide-menu-items');
+
+  // Find the last <li> element with class slide-tool-item
+  let lastItem = ulElement.querySelector('li.slide-tool-item:last-child');
+
+  // Calculate the next data-item value
+  let nextItemValue = 0;
+  if (lastItem) {
+      nextItemValue = parseInt(lastItem.dataset.item) + 1;
+  }
+
+  // Create a new <li> element
+  let newListItem = document.createElement('li');
+  newListItem.className = 'slide-tool-item';
+  newListItem.dataset.item = nextItemValue.toString(); // Set the next available data-item value
+
+  // Create the <a> element inside the <li>
+  let newLink = document.createElement('a');
+  newLink.href = '#';
+  newLink.id = 'qwebrRHistoryButton'; // Set the ID for the new link
+  
+  // Create the <kbd> element inside the <a>
+  let newKbd = document.createElement('kbd');
+  newKbd.textContent = ' '; // Set to empty as we are not registering a keyboard shortcut
+
+  // Create text node for the link text
+  let newText = document.createTextNode(' View R History');
+
+  // Append <kbd> and text node to <a>
+  newLink.appendChild(newKbd);
+  newLink.appendChild(newText);
+
+  // Append <a> to <li>
+  newListItem.appendChild(newLink);
+
+  // Append <li> to <ul>
+  ulElement.appendChild(newListItem);
+}
+
+// Handle setting up the R history modal
+function qwebrCodeLinks() {
+
+  if (qwebrIsRevealJS()) {
+    qwebrRegisterRevealJSCommandHistoryModal();
+    return;
+  }
+
+  // Create the container div
+  var containerDiv = document.createElement('div');
+  containerDiv.className = 'quarto-code-links';
+
+  // Create the h2 element
+  var h2 = document.createElement('h2');
+  h2.textContent = 'webR Code Links';
+
+  // Create the ul element
+  var ul = document.createElement('ul');
+
+  // Create the li element
+  var li = document.createElement('li');
+
+  // Create the a_history_btn element
+  var a_history_btn = document.createElement('a');
+  a_history_btn.href = 'javascript:void(0)';
+  a_history_btn.setAttribute('id', 'qwebrRHistoryButton');
+
+  // Create the i_history_btn element
+  var i_history_btn = document.createElement('i');
+  i_history_btn.className = 'bi bi-file-code';
+
+  // Create the text node for the link text
+  var text_history_btn = document.createTextNode('View R History');
+
+  // Append the icon element and link text to the a element
+  a_history_btn.appendChild(i_history_btn);
+  a_history_btn.appendChild(text_history_btn);
+
+  // Append the a element to the li element
+  li.appendChild(a_history_btn);
+
+  // Append the li element to the ul element
+  ul.appendChild(li);
+
+  // Append the h2 and ul elements to the container div
+  containerDiv.appendChild(h2);
+  containerDiv.appendChild(ul);
+
+  // Append the container div to the element with the ID 'quarto-margin-sidebar'
+  var sidebar = document.getElementById('quarto-margin-sidebar');
+    
+  // If the sidebar element is not found, create it
+  if(!sidebar) {
+    qwebrPlaceQuartoSidebar();
+  }
+  
+  // Re-select the sidebar element (if it was just created)
+  sidebar = document.getElementById('quarto-margin-sidebar');   
+
+
+  // If the sidebar element exists, append the container div to it
+  if(sidebar) {
+    // Append the container div to the sidebar
+    sidebar.appendChild(containerDiv);
+    // Force the sidebar to be clickable by removing the 'zindex-bottom' class
+    // added in pre-release: https://github.com/quarto-dev/quarto-cli/commit/f0c53a1ffcaa1de4eccbf07803b096898248adcc
+    sidebar.className = 'sidebar margin-sidebar';
   } else {
-    // If neither headerHTML nor headerRevealJS is found, insert after "webr-monaco-editor-init" script
-    const monacoScript = document.getElementById("qwebr-monaco-editor-init");
-    const header = document.createElement("header");
-    header.setAttribute("id", "title-block-header");
-    header.appendChild(quartoTitleMeta);
-    monacoScript.after(header);
+    // Get a debugger ...
+    console.warn('Element with ID "quarto-margin-sidebar" not found.');
   }
 }
 
+// Call the function to append the code links for qwebR into the right sidebar
+qwebrCodeLinks();
+
+// Add the command history modal
+qwebrAddCommandHistoryModal();
+
 displayStartupMessage(qwebrShowStartupMessage, qwebrShowHeaderMessage);
+qwebrOffScreenCanvasSupportWarningMessage();
+</script>
+<script type="module">
+// Define a global storage and retrieval solution ----
+
+// Store commands executed in R
+globalThis.qwebrRCommandHistory = [];
+
+// Function to retrieve the command history
+globalThis.qwebrFormatRHistory = function() {
+   return qwebrRCommandHistory.join("\n\n");
+}
+
+// Retrieve HTML Elements ----
+
+// Get the command modal
+const command_history_modal = document.getElementById("qwebr-history-modal");
+
+// Get the button that opens the command modal
+const command_history_btn = document.getElementById("qwebrRHistoryButton");
+
+// Get the <span> element that closes the command modal
+const command_history_close_span = document.getElementById("qwebr-command-history-close-btn");
+
+// Get the download button for r history information
+const command_history_download_btn = document.getElementById("qwebr-download-history-btn");
+
+// Plug in command history into modal/download button ----
+
+// Function to populate the modal with command history
+function populateCommandHistoryModal() {
+    document.getElementById("qwebr-command-history-contents").innerHTML = qwebrFormatRHistory() || "No commands have been executed yet.";
+}
+
+// Function to format the current date and time to
+// a string with the format YYYY-MM-DD-HH-MM-SS
+function formatDateTime() {
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const day = String(now.getDate()).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+
+    return `${year}-${month}-${day}-${hours}-${minutes}-${seconds}`;
+}
+
+
+// Function to convert document title with datetime to a safe filename
+function safeFileName() {
+    // Get the current page title
+    let pageTitle = document.title;
+
+    // Combine the current page title with the current date and time
+    let pageNameWithDateTime = `Rhistory-${pageTitle}-${formatDateTime()}`;
+
+    // Replace unsafe characters with safe alternatives
+    let safeFilename = pageNameWithDateTime.replace(/[\\/:\*\?! "<>\|]/g, '-');
+
+    return safeFilename;
+}
+
+
+// Function to download list contents as text file
+function downloadRHistory() {
+    // Get the current page title + datetime and use it as the filename
+    const filename = `${safeFileName()}.R`;
+
+    // Get the text contents of the R History list
+    const text = qwebrFormatRHistory();
+
+    // Create a new Blob object with the text contents
+    const blob = new Blob([text], { type: 'text/plain' });
+  
+    // Create a new anchor element for the download
+    const a = document.createElement('a');
+    a.style.display = 'none';
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+
+    // Append the anchor to the body, click it, and remove it
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+
+// Register event handlers ----
+
+// When the user clicks the View R History button, open the command modal
+command_history_btn.onclick = function() {
+    populateCommandHistoryModal();
+    command_history_modal.style.display = "block";
+}
+
+// When the user clicks on <span> (x), close the command modal
+command_history_close_span.onclick = function() {
+    command_history_modal.style.display = "none";
+}
+
+// When the user clicks anywhere outside of the command modal, close it
+window.onclick = function(event) {
+    if (event.target == command_history_modal) {
+        command_history_modal.style.display = "none";
+    }
+}
+
+// Add an onclick event listener to the download button so that
+// the user can download the R history as a text file
+command_history_download_btn.onclick = function() {
+    downloadRHistory();
+};
 </script>
 <script type="module">
 // Supported Evaluation Types for Context
@@ -385,6 +926,35 @@ globalThis.EvalTypes = Object.freeze({
   Setup: 'setup',
   Output: 'output',
 });
+
+// Function that obtains the font size for a given element 
+globalThis.qwebrCurrentFontSizeOnElement = function(element, cssProperty = 'font-size') {
+
+  const currentFontSize = parseFloat(
+    window
+    .getComputedStyle(element)
+    .getPropertyValue(cssProperty)
+  );
+  
+  return currentFontSize;
+}
+
+// Function to determine font scaling
+globalThis.qwebrScaledFontSize = function(div, qwebrOptions) {
+  // Determine if we should compute font-size using RevealJS's `--r-main-font-size` 
+  // or if we can directly use the document's `font-size`.
+  const cssProperty = document.body.classList.contains('reveal') ? 
+    "--r-main-font-size" : "font-size";
+  
+  // Get the current font size on the div element
+  const elementFontSize = qwebrCurrentFontSizeOnElement(div, cssProperty);
+
+  // Determine the scaled font size value
+  const scaledFontSize = ((qwebrOptions['editor-font-scale'] ?? 1) * elementFontSize) ?? 17.5;
+
+  return scaledFontSize;
+}
+
 
 // Function that dispatches the creation request
 globalThis.qwebrCreateHTMLElement = function (
@@ -671,52 +1241,97 @@ async function qwebrProcessRPackagesWithStatus(packages, processType, displaySta
   }
 }
 
+// Display initialization failures instead of leaving the status spinner running
+function qwebrShowInitializationError(error) {
+  const message = error instanceof Error ? error.message : String(error);
+  console.error('[webR] Initialization failed:', error);
+
+  if (globalThis.qwebrStartupMessage) {
+    qwebrStartupMessage.textContent = `🟥 webR failed to load: ${message}`;
+  }
+  if (typeof qwebrUpdateStatusMessage === 'function') {
+    qwebrUpdateStatusMessage('webR failed to load; see the browser console.');
+  }
+  if (typeof qwebrSetInteractiveButtonState === 'function') {
+    qwebrSetInteractiveButtonState('🟥 webR failed to load', false);
+  }
+}
+
+async function qwebrInitializeWebR() {
+  const initTimeoutMs = 120000;
+  if (qwebrShowStartupMessage && typeof qwebrUpdateStatusHeader === 'function') {
+    qwebrUpdateStatusHeader('Loading webR engine...');
+  }
+
+  let timeoutId;
+  const timeoutPromise = new Promise((_, reject) => {
+    timeoutId = setTimeout(() => {
+      reject(new Error(`Timed out after ${initTimeoutMs / 1000} s loading webR from ${qwebrCustomizedWebROptions.baseURL}. Check the network connection, then reload.`));
+    }, initTimeoutMs);
+  });
+
+  let webRModule;
+  try {
+    webRModule = await Promise.race([
+      import(qwebrCustomizedWebROptions.baseURL + "webr.mjs"),
+      timeoutPromise
+    ]);
+
+    globalThis.mainWebR = new webRModule.WebR(qwebrCustomizedWebROptions);
+
+    if (qwebrShowStartupMessage && typeof qwebrUpdateStatusHeader === 'function') {
+      qwebrUpdateStatusHeader('Starting R...');
+    }
+    await Promise.race([mainWebR.init(), timeoutPromise]);
+  } finally {
+    clearTimeout(timeoutId);
+  }
+
+  // Setup a shelter
+  globalThis.mainWebRCodeShelter = await new mainWebR.Shelter();
+
+  // Setup a pager to allow processing help documentation
+  await mainWebR.evalRVoid('webr::pager_install()');
+
+  // Setup a viewer to allow processing htmlwidgets.
+  // This might not be available in old webr version
+  await mainWebR.evalRVoid('try({ webr::viewer_install() })');
+
+  // Override the existing install.packages() to use webr::install()
+  await mainWebR.evalRVoid('webr::shim_install()');
+
+  // Specify the repositories to pull from
+  // Note: webR does not use the `repos` option, but instead uses `webr_pkg_repos`
+  // inside of `install()`. However, other R functions still pull from `repos`.
+  await mainWebR.evalRVoid(`
+    options(
+      webr_pkg_repos = c(${qwebrPackageRepoURLS.map(repoURL => `'${repoURL}'`).join(',')}),
+      repos = c(${qwebrPackageRepoURLS.map(repoURL => `'${repoURL}'`).join(',')})
+    )
+  `);
+
+  // Check to see if any packages need to be installed
+  if (qwebrSetupRPackages) {
+    // Obtain only a unique list of packages
+    const uniqueRPackageList = Array.from(new Set(qwebrInstallRPackagesList));
+
+    // Install R packages one at a time (either silently or with a status update)
+    await qwebrProcessRPackagesWithStatus(uniqueRPackageList, 'install', qwebrShowStartupMessage);
+
+    if (qwebrAutoloadRPackages) {
+      // Load R packages one at a time (either silently or with a status update)
+      await qwebrProcessRPackagesWithStatus(uniqueRPackageList, 'load', qwebrShowStartupMessage);
+    }
+  }
+}
+
 // Start a timer
 const initializeWebRTimerStart = performance.now();
 
-// Encase with a dynamic import statement
-globalThis.qwebrInstance = import(qwebrCustomizedWebROptions.baseURL + "webr.mjs").then(
-  async ({ WebR, ChannelType }) => {
-    // Populate WebR options with defaults or new values based on `webr` meta
-    globalThis.mainWebR = new WebR(qwebrCustomizedWebROptions);
-
-    // Initialization WebR
-    await mainWebR.init();
-
-    // Setup a shelter
-    globalThis.mainWebRCodeShelter = await new mainWebR.Shelter();
-
-    // Setup a pager to allow processing help documentation 
-    await mainWebR.evalRVoid('webr::pager_install()'); 
-
-    // Override the existing install.packages() to use webr::install()
-    await mainWebR.evalRVoid('webr::shim_install()'); 
-
-    // Specify the repositories to pull from
-    // Note: webR does not use the `repos` option, but instead uses `webr_pkg_repos`
-    // inside of `install()`. However, other R functions still pull from `repos`.
-    await mainWebR.evalRVoid(`
-      options(
-        webr_pkg_repos = c(${qwebrPackageRepoURLS.map(repoURL => `'${repoURL}'`).join(',')}),
-        repos = c(${qwebrPackageRepoURLS.map(repoURL => `'${repoURL}'`).join(',')})
-      )
-    `);
-
-    // Check to see if any packages need to be installed
-    if (qwebrSetupRPackages) {
-      // Obtain only a unique list of packages
-      const uniqueRPackageList = Array.from(new Set(qwebrInstallRPackagesList));
-
-      // Install R packages one at a time (either silently or with a status update)
-      await qwebrProcessRPackagesWithStatus(uniqueRPackageList, 'install', qwebrShowStartupMessage);
-
-      if (qwebrAutoloadRPackages) {
-        // Load R packages one at a time (either silently or with a status update)
-        await qwebrProcessRPackagesWithStatus(uniqueRPackageList, 'load', qwebrShowStartupMessage);
-      }
-    }
-  }
-);
+globalThis.qwebrInstance = qwebrInitializeWebR().catch((error) => {
+  qwebrShowInitializationError(error);
+  throw error;
+});
 
 // Stop timer
 const initializeWebRTimerEnd = performance.now();
@@ -728,7 +1343,7 @@ globalThis.qwebrIsObjectEmpty = function (arr) {
     return Object.keys(arr).length === 0;
 }
 
-// Global version of the Escape HTML function that converts HTML 
+// Global version of the Escape HTML function that converts HTML
 // characters to their HTML entities.
 globalThis.qwebrEscapeHTMLCharacters = function(unsafe) {
     return unsafe
@@ -737,7 +1352,7 @@ globalThis.qwebrEscapeHTMLCharacters = function(unsafe) {
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#039;");
-  };
+};
 
 // Passthrough results
 globalThis.qwebrIdentity = function(x) {
@@ -749,11 +1364,39 @@ globalThis.qwebrPrefixComment = function(x, comment) {
     return `${comment}${x}`;
 };
 
+// Function to store the code in the history
+globalThis.qwebrLogCodeToHistory = function(codeToRun, options) {
+    qwebrRCommandHistory.push(
+        `# Ran code in ${options.label} at ${new Date().toLocaleString()} ----\n${codeToRun}`
+    );
+};
+
+// Function to attach a download button onto the canvas
+// allowing the user to download the image.
+function qwebrImageCanvasDownloadButton(canvas, canvasContainer) {
+
+    // Create the download button
+    const downloadButton = document.createElement('button');
+    downloadButton.className = 'qwebr-canvas-image-download-btn';
+    downloadButton.textContent = 'Download Image';
+    canvasContainer.appendChild(downloadButton);
+
+    // Trigger a download of the image when the button is clicked
+    downloadButton.addEventListener('click', function() {
+        const image = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = image;
+        link.download = 'qwebr-canvas-image.png';
+        link.click();
+    });
+}
+
+
 // Function to parse the pager results
-globalThis.qwebrParseTypePager = async function (msg) { 
+globalThis.qwebrParseTypePager = async function (msg) {
 
     // Split out the event data
-    const { path, title, deleteFile } = msg.data; 
+    const { path, title, deleteFile } = msg.data;
 
     // Process the pager data by reading the information from disk
     const paged_data = await mainWebR.FS.readFile(path).then((data) => {
@@ -762,7 +1405,7 @@ globalThis.qwebrParseTypePager = async function (msg) {
 
         // Remove excessive backspace characters until none remain
         while(content.match(/.[\b]/)){
-        content = content.replace(/.[\b]/g, '');
+            content = content.replace(/.[\b]/g, '');
         }
 
         // Returned cleaned data
@@ -770,22 +1413,41 @@ globalThis.qwebrParseTypePager = async function (msg) {
     });
 
     // Unlink file if needed
-    if (deleteFile) { 
-        await mainWebR.FS.unlink(path); 
-    } 
+    if (deleteFile) {
+        await mainWebR.FS.unlink(path);
+    }
 
     // Return extracted data with spaces
     return paged_data;
-} 
+};
+
+
+// Function to parse the browse results
+globalThis.qwebrParseTypeBrowse = async function (msg) {
+
+    // msg.type === "browse"
+    const path = msg.data.url;
+
+    // Process the browse data by reading the information from disk
+    const browse_data = await mainWebR.FS.readFile(path).then((data) => {
+        // Obtain the file content
+        let content = new TextDecoder().decode(data);
+
+        return content;
+    });
+
+    // Return extracted data as-is
+    return browse_data;
+};
 
 // Function to run the code using webR and parse the output
 globalThis.qwebrComputeEngine = async function(
-    codeToRun, 
-    elements, 
+    codeToRun,
+    elements,
     options) {
 
     // Call into the R compute engine that persists within the document scope.
-    // To be prepared for all scenarios, the following happens: 
+    // To be prepared for all scenarios, the following happens:
     // 1. We setup a canvas device to write to by making a namespace call into the {webr} package
     // 2. We use values inside of the options array to set the figure size.
     // 3. We capture the output stream information (STDOUT and STERR)
@@ -805,46 +1467,66 @@ globalThis.qwebrComputeEngine = async function(
         processOutput = qwebrIdentity;
     }
 
-    // ---- 
+    // ----
     // Convert from Inches to Pixels by using DPI (dots per inch)
     // for bitmap devices (dpi * inches = pixels)
-    let fig_width = options["fig-width"] * options["dpi"]
-    let fig_height = options["fig-height"] * options["dpi"]
+    let fig_width = options["fig-width"] * options["dpi"];
+    let fig_height = options["fig-height"] * options["dpi"];
 
     // Initialize webR
     await mainWebR.init();
+
+    // Configure capture output
+    let captureOutputOptions = {
+        withAutoprint: true,
+        captureStreams: true,
+        captureConditions: false,
+        // env: webR.objs.emptyEnv, // maintain a global environment for webR v0.2.0
+    };
+
+    // Determine if the browser supports OffScreen
+    if (qwebrOffScreenCanvasSupport()) {
+        // Mirror default options of webr::canvas()
+        // with changes to figure height and width.
+        captureOutputOptions.captureGraphics = {
+            width: fig_width,
+            height: fig_height,
+            bg: "white", // default: transparent
+            pointsize: 12,
+            capture: true
+        };
+    }  else {
+        // Disable generating graphics
+        captureOutputOptions.captureGraphics = false;
+    }
+
+    // Store the code to run in history
+    qwebrLogCodeToHistory(codeToRun, options);
 
     // Setup a webR canvas by making a namespace call into the {webr} package
     // Evaluate the R code
     // Remove the active canvas silently
     const result = await mainWebRCodeShelter.captureR(
-        `webr::canvas(width=${fig_width}, height=${fig_height}, capture = TRUE)
-        .webr_cvs_id <- dev.cur()
-        ${codeToRun}
-        invisible(dev.off(.webr_cvs_id))
-        `, {
-        withAutoprint: true,
-        captureStreams: true,
-        captureConditions: false//,
-        // env: webR.objs.emptyEnv, // maintain a global environment for webR v0.2.0
-    });
+        `${codeToRun}`,
+        captureOutputOptions
+    );
 
     // -----
 
     // Start attempting to parse the result data
     processResultOutput:try {
-        
+
         // Avoid running through output processing
-        if (options.results === "hide" || options.output === "false") { 
-            break processResultOutput; 
+        if (options.results === "hide" || options.output === "false") {
+            break processResultOutput;
         }
 
         // Merge output streams of STDOUT and STDErr (messages and errors are combined.)
-        // Require both `warning` and `message` to be true to display `STDErr`. 
+        // Require both `warning` and `message` to be true to display `STDErr`.
         const out = result.output
         .filter(
-            evt => evt.type === "stdout" || 
-            ( evt.type === "stderr" && (options.warning === "true" && options.message === "true")) 
+            evt => evt.type === "stdout" ||
+            ( evt.type === "stderr" && (options.warning === "true" && options.message === "true"))
         )
         .map((evt, index) => {
             const className = `qwebr-output-code-${evt.type}`;
@@ -856,15 +1538,31 @@ globalThis.qwebrComputeEngine = async function(
 
         // Clean the state
         // We're now able to process pager events.
-        // As a result, we cannot maintain a true 1-to-1 output order 
+        // As a result, we cannot maintain a true 1-to-1 output order
         // without individually feeding each line
         const msgs = await mainWebR.flush();
 
         // Use `map` to process the filtered "pager" events asynchronously
-        const pager = await Promise.all(
-            msgs.filter(msg => msg.type === 'pager').map(
+        const pager = [];
+        const browse = [];
+
+        await Promise.all(
+            msgs.map(
                 async (msg) => {
-                    return await qwebrParseTypePager(msg);
+
+                    const msgType = msg.type || "unknown";
+
+                    switch(msgType) {
+                        case 'pager':
+                            const pager_data = await qwebrParseTypePager(msg);
+                            pager.push(pager_data);
+                            break;
+                        case 'browse':
+                            const browse_data = await qwebrParseTypeBrowse(msg);
+                            browse.push(browse_data);
+                            break;
+                    }
+                    return;
                 }
             )
         );
@@ -879,6 +1577,13 @@ globalThis.qwebrComputeEngine = async function(
             // Display results as HTML elements to retain output styling
             const div = document.createElement("div");
             div.innerHTML = out;
+
+            // Calculate a scaled font-size value
+            const scaledFontSize = qwebrScaledFontSize(
+                elements.outputCodeDiv, options);
+
+            // Override output code cell size
+            pre.style.fontSize = `${scaledFontSize}px`;
             pre.appendChild(div);
         } else {
             // If nothing is present, hide the element.
@@ -889,13 +1594,19 @@ globalThis.qwebrComputeEngine = async function(
 
         // Determine if we have graphs to display
         if (result.images.length > 0) {
+
             // Create figure element
-            const figureElement = document.createElement('figure');
+            const figureElement = document.createElement("figure");
+            figureElement.className = "qwebr-canvas-image";
 
             // Place each rendered graphic onto a canvas element
             result.images.forEach((img) => {
+
                 // Construct canvas for object
                 const canvas = document.createElement("canvas");
+
+                // Add an image download button
+                qwebrImageCanvasDownloadButton(canvas, figureElement);
 
                 // Set canvas size to image
                 canvas.width = img.width;
@@ -914,9 +1625,10 @@ globalThis.qwebrComputeEngine = async function(
                 // Draw image onto Canvas
                 const ctx = canvas.getContext("2d");
                 ctx.drawImage(img, 0, 0, img.width, img.height);
-          
+
                 // Append canvas to figure output area
                 figureElement.appendChild(canvas);
+
             });
 
             if (options['fig-cap']) {
@@ -924,28 +1636,46 @@ globalThis.qwebrComputeEngine = async function(
                 const figcaptionElement = document.createElement('figcaption');
                 figcaptionElement.innerText = options['fig-cap'];
                 // Append figcaption to figure
-                figureElement.appendChild(figcaptionElement);    
+                figureElement.appendChild(figcaptionElement);
             }
 
             elements.outputGraphDiv.appendChild(figureElement);
+
         }
 
         // Display the pager data
-        if (pager) {
-        // Use the `pre` element to preserve whitespace.
-        pager.forEach((paged_data, index) => {
-            let pre_pager = document.createElement("pre");
-            pre_pager.innerText = paged_data;
-            pre_pager.classList.add("qwebr-output-code-pager");
-            pre_pager.setAttribute("id", `qwebr-output-code-pager-editor-${elements.id}-result-${index + 1}`);
-            elements.outputCodeDiv.appendChild(pre_pager);
-        });
+        if (pager.length > 0) {
+            // Use the `pre` element to preserve whitespace.
+            pager.forEach((paged_data, index) => {
+                const pre_pager = document.createElement("pre");
+                pre_pager.innerText = paged_data;
+                pre_pager.classList.add("qwebr-output-code-pager");
+                pre_pager.setAttribute("id", `qwebr-output-code-pager-editor-${elements.id}-result-${index + 1}`);
+                elements.outputCodeDiv.appendChild(pre_pager);
+            });
+        }
+
+        // Display the browse data
+        if (browse.length > 0) {
+            // Use the `pre` element to preserve whitespace.
+            browse.forEach((browse_data, index) => {
+                const iframe_browse = document.createElement('iframe');
+                iframe_browse.classList.add("qwebr-output-code-browse");
+                iframe_browse.setAttribute("id", `qwebr-output-code-browse-editor-${elements.id}-result-${index + 1}`);
+                iframe_browse.style.width = "100%";
+                iframe_browse.style.minHeight = "500px";
+                elements.outputCodeDiv.appendChild(iframe_browse);
+
+                iframe_browse.contentWindow.document.open();
+                iframe_browse.contentWindow.document.write(browse_data);
+                iframe_browse.contentWindow.document.close();
+            });
         }
     } finally {
         // Clean up the remaining code
         mainWebRCodeShelter.purge();
     }
-}
+};
 
 // Function to execute the code (accepts code as an argument)
 globalThis.qwebrExecuteCode = async function (
@@ -955,12 +1685,12 @@ globalThis.qwebrExecuteCode = async function (
 
     // If options are not passed, we fall back on the bare minimum to handle the computation
     if (qwebrIsObjectEmpty(options)) {
-        options = { 
-            "context": "interactive", 
-            "fig-width": 7, "fig-height": 5, 
-            "out-width": "700px", "out-height": "", 
+        options = {
+            "context": "interactive",
+            "fig-width": 7, "fig-height": 5,
+            "out-width": "700px", "out-height": "",
             "dpi": 72,
-            "results": "markup", 
+            "results": "markup",
             "warning": "true", "message": "true",
         };
     }
@@ -1000,7 +1730,7 @@ globalThis.qwebrExecuteCode = async function (
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1013,7 +1743,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -1032,17 +1762,17 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-sidebar floating slimcontent">
+<body class="nav-sidebar floating slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./L01-Data-frames.html">Handling data</a></li><li class="breadcrumb-item"><a href="./L02-Pointplots.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data graphics</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./L01-Data-frames.html">Handling data</a></li><li class="breadcrumb-item"><a href="./L02-Pointplots.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data graphics</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -1053,7 +1783,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Lessons in Statistical Thinking</a> 
@@ -1081,13 +1811,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Handling data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Handling data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./L01-Data-frames.html" class="sidebar-item-text sidebar-link">
@@ -1134,13 +1861,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Describing relationships</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Describing relationships</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./L08-Statistical-thinking.html" class="sidebar-item-text sidebar-link">
@@ -1175,13 +1899,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Randomness and noise</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Randomness and noise</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./L13-Signal-and-noise.html" class="sidebar-item-text sidebar-link">
@@ -1240,13 +1961,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Causal modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Causal modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./L22-Effect-size.html" class="sidebar-item-text sidebar-link">
@@ -1281,13 +1999,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Hypothetical Thinking</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Hypothetical Thinking</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./L27-Hypothetical-thinking.html" class="sidebar-item-text sidebar-link">
@@ -1310,13 +2025,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Glossary.html" class="sidebar-item-text sidebar-link">
@@ -1331,7 +2043,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -1346,7 +2058,7 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.com/dtkaplan/Lessons-in-statistical-thinking/blob/main/L02-Pointplots.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
 <script type="module" id="qwebr-monaco-editor-init">
 
@@ -1358,8 +2070,58 @@ window.Quarto = {
   });
 </script>
 <script type="module">
-// Global dictionary to store Monaco Editor instances
-globalThis.qwebrEditorInstances = {};
+// Function to update Monaco Editors when body class changes
+function updateMonacoEditorsOnBodyClassChange() {
+    // Select the body element
+    const body = document.querySelector('body');
+
+    // Options for the observer (which mutations to observe)
+    const observerOptions = {
+        attributes: true,  // Observe changes to attributes
+        attributeFilter: ['class'] // Only observe changes to the 'class' attribute
+    };
+
+    // Callback function to execute when mutations are observed
+    const bodyClassChangeCallback = function(mutationsList, observer) {
+        for(let mutation of mutationsList) {
+            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                // Class attribute has changed
+                // Update all Monaco Editors on the page
+                updateMonacoEditorTheme();
+            }
+        }
+    };
+
+    // Create an observer instance linked to the callback function
+    const observer = new MutationObserver(bodyClassChangeCallback);
+
+    // Start observing the target node for configured mutations
+    observer.observe(body, observerOptions);
+}
+
+// Function to update all instances of Monaco Editors on the page
+function updateMonacoEditorTheme() {
+    // Determine what VS Theme to use
+    const vsThemeToUse = document.body.classList.contains("quarto-dark") ? 'vs-dark' : 'vs' ;
+
+    // Iterate through all initialized Monaco Editors
+    qwebrEditorInstances.forEach( function(editorInstance) { 
+        editorInstance.updateOptions({ theme: vsThemeToUse }); 
+    });
+}
+
+// Call the function to start observing changes to body class
+updateMonacoEditorsOnBodyClassChange();
+</script>
+<script type="module">
+// Global array to store Monaco Editor instances
+globalThis.qwebrEditorInstances = [];
+
+function isValidCodeLineNumbers(stringCodeLineNumbers) {
+  // Regular expression to match valid input strings
+  const regex = /^(\d+(-\d+)?)(,\d+(-\d+)?)*$/;
+  return regex.test(stringCodeLineNumbers);
+}
 
 // Function that builds and registers a Monaco Editor instance    
 globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
@@ -1373,7 +2135,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
   let resetButton = document.getElementById(`qwebr-button-reset-${qwebrCounter}`);
   let copyButton = document.getElementById(`qwebr-button-copy-${qwebrCounter}`);
   let editorDiv = document.getElementById(`qwebr-editor-${qwebrCounter}`);
-  
+
   // Load the Monaco Editor and create an instance
   let editor;
   require(['vs/editor/editor.main'], function () {
@@ -1386,10 +2148,12 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
       minimap: {
         enabled: false
       },
-      fontSize: '17.5pt',              // Bootstrap is 1 rem
-      renderLineHighlight: "none",     // Disable current line highlighting
+      fontSize: qwebrScaledFontSize(editorDiv, qwebrOptions),         
+      renderLineHighlight: "none",      // Disable current line highlighting
       hideCursorInOverviewRuler: true,  // Remove cursor indictor in right hand side scroll bar
-      readOnly: qwebrOptions['read-only'] ?? false
+      readOnly: qwebrOptions['read-only'] ?? false,
+      quickSuggestions: qwebrOptions['editor-quick-suggestions'] ?? false,
+      wordWrap: (qwebrOptions['editor-word-wrap'] == 'true' ? "on" : "off")
     });
 
     // Store the official counter ID to be used in keyboard shortcuts
@@ -1412,7 +2176,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
     const model = editor.getModel();
     // Set EOL for the model
     model.setEOL(monaco.editor.EndOfLineSequence.LF);
-
+    
     // Dynamically modify the height of the editor window if new lines are added.
     let ignoreEvent = false;
     const updateHeight = () => {
@@ -1437,6 +2201,56 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
         ignoreEvent = false;
       }
     };
+
+    // Function to generate decorations to highlight lines
+    // in the editor based on input string.
+    function decoratorHighlightLines(codeLineNumbers) {
+      // Store the lines to be lighlight
+      let linesToHighlight = [];
+      
+      // Parse the codeLineNumbers string to get the line numbers to highlight
+      // First, split the string by commas
+      codeLineNumbers.split(',').forEach(part => {
+        // Check if we have a range of lines
+        if (part.includes('-')) {
+            // Handle range of lines (e.g., "6-8")
+            const [start, end] = part.split('-').map(Number);
+            for (let i = start; i <= end; i++) {
+                linesToHighlight.push(i);
+            }
+        } else {
+            // Handle single line (e.g., "7")
+            linesToHighlight.push(Number(part));
+        }
+      });
+  
+      // Create monaco decorations for the lines to highlight
+      const decorations = linesToHighlight.map(lineNumber => ({
+          range: new monaco.Range(lineNumber, 1, lineNumber, 1),
+          options: {
+              isWholeLine: true,
+              className: 'qwebr-editor-highlight-line'
+          }
+      }));
+  
+      // Return decorations to be applied to the editor
+      return decorations;
+    }
+
+    // Ensure that the editor-code-line-numbers option is set and valid
+    // then apply styling
+    if (qwebrOptions['editor-code-line-numbers']) {
+      // Remove all whitespace from the string
+      const codeLineNumbers = qwebrOptions['editor-code-line-numbers'].replace(/\s/g,'');
+      // Check if the string is valid for line numbers, e.g., "1,3-5,7"
+      if (isValidCodeLineNumbers(codeLineNumbers)) {
+        // Apply the decorations to the editor
+        editor.createDecorationsCollection(decoratorHighlightLines(codeLineNumbers));
+      } else {
+        // Warn the user that the input is invalid
+        console.warn(`Invalid "editor-code-line-numbers" value in code cell ${qwebrOptions['label']}: ${codeLineNumbers}`);
+      }
+    }
 
     // Helper function to check if selected text is empty
     function isEmptyCodeText(selectedCodeText) {
@@ -1530,7 +2344,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 }
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./L01-Data-frames.html">Handling data</a></li><li class="breadcrumb-item"><a href="./L02-Pointplots.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data graphics</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./L01-Data-frames.html">Handling data</a></li><li class="breadcrumb-item"><a href="./L02-Pointplots.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data graphics</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-point-plots" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data graphics</span></span></h1>
 </div>
@@ -1549,19 +2363,19 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </header>
 
 
-<p>The statistical thinker seeks to identify patterns in data, such as possible relationships between variables. But it is not easy to do this by direct examination of a data frame, such as <a href="#tbl-playfair-trade" class="quarto-xref">Table&nbsp;<span class="quarto-unresolved-ref">tbl-playfair-trade</span></a>.</p>
+<p>The statistical thinker seeks to identify patterns in data, such as possible relationships between variables. But it is not easy to do this by direct examination of a data frame, such as <a href="#tbl-playfair-trade" class="quarto-xref">Table&nbsp;<span>2.1</span></a>.</p>
 <div id="tbl-playfair-trade" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-playfair-trade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2.1: Annual exports and imports in the trade between England and the East Indies between 1700 and 1800. (Choose “Show 100 entries” to show the entire dataframe at once.)
 </figcaption>
 <div aria-describedby="tbl-playfair-trade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-4153b2603e20eb57998d" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-4153b2603e20eb57998d">{"x":{"filter":"none","vertical":false,"data":[[1700,1701,1702,1703,1704,1705,1706,1707,1708,1709,1710,1711,1712,1713,1714,1715,1716,1717,1718,1719,1720,1721,1722,1723,1724,1725,1726,1727,1728,1729,1730,1731,1732,1733,1734,1735,1736,1737,1738,1739,1740,1741,1742,1743,1744,1745,1746,1747,1748,1749,1750,1751,1752,1753,1754,1755,1756,1757,1758,1759,1760,1761,1762,1763,1764,1765,1766,1767,1768,1769,1770,1771,1772,1773,1774,1775,1776,1777,1778,1779,1780],[180,170,160,150,145,140,135,125,120,110,105,105,100,100,100,100,100,100,110,120,130,140,145,150,145,135,130,130,145,160,170,170,170,175,205,225,260,285,310,345,370,390,410,440,465,500,520,550,585,650,700,725,750,780,805,810,810,815,825,850,875,910,950,1010,1120,1330,1380,1395,1380,1350,1330,1285,1250,1190,1050,925,880,860,845,840,840],[460,480,490,500,510,525,550,565,580,590,625,650,680,710,725,755,795,825,860,880,900,925,940,955,960,965,970,975,980,980,975,980,980,982,985,987,985,982,980,980,980,978,975,975,978,980,980,960,960,955,940,910,880,850,835,830,830,850,890,945,1000,1100,1300,1400,1470,1500,1510,1515,1520,1525,1530,1530,1535,1535,1535,1535,1540,1545,1545,1550,1550]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Year<\/th>\n      <th>Exports<\/th>\n      <th>Imports<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":5,"dom":"tip","columnDefs":[{"className":"dt-right","targets":[0,1,2]}],"order":[],"autoWidth":false,"orderClasses":false,"lengthMenu":[5,10,25,50,100]}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-9973f816b0bb081fb7f5" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-9973f816b0bb081fb7f5">{"x":{"filter":"none","vertical":false,"data":[[1700,1701,1702,1703,1704,1705,1706,1707,1708,1709,1710,1711,1712,1713,1714,1715,1716,1717,1718,1719,1720,1721,1722,1723,1724,1725,1726,1727,1728,1729,1730,1731,1732,1733,1734,1735,1736,1737,1738,1739,1740,1741,1742,1743,1744,1745,1746,1747,1748,1749,1750,1751,1752,1753,1754,1755,1756,1757,1758,1759,1760,1761,1762,1763,1764,1765,1766,1767,1768,1769,1770,1771,1772,1773,1774,1775,1776,1777,1778,1779,1780],[180,170,160,150,145,140,135,125,120,110,105,105,100,100,100,100,100,100,110,120,130,140,145,150,145,135,130,130,145,160,170,170,170,175,205,225,260,285,310,345,370,390,410,440,465,500,520,550,585,650,700,725,750,780,805,810,810,815,825,850,875,910,950,1010,1120,1330,1380,1395,1380,1350,1330,1285,1250,1190,1050,925,880,860,845,840,840],[460,480,490,500,510,525,550,565,580,590,625,650,680,710,725,755,795,825,860,880,900,925,940,955,960,965,970,975,980,980,975,980,980,982,985,987,985,982,980,980,980,978,975,975,978,980,980,960,960,955,940,910,880,850,835,830,830,850,890,945,1000,1100,1300,1400,1470,1500,1510,1515,1520,1525,1530,1530,1535,1535,1535,1535,1540,1545,1545,1550,1550]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Year<\/th>\n      <th>Exports<\/th>\n      <th>Imports<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":5,"dom":"tip","columnDefs":[{"className":"dt-right","targets":[0,1,2]},{"name":"Year","targets":0},{"name":"Exports","targets":1},{"name":"Imports","targets":2}],"order":[],"autoWidth":false,"orderClasses":false,"lengthMenu":[5,10,25,50,100]}},"evals":[],"jsHooks":[]}</script>
 </div>
 </figure>
 </div>
-<p>Translating a data frame into graphical form—data graphics—is essential for revealing or suggesting patterns. <a href="#fig-playfair" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-playfair</span></a> gives a clear view of the trade pattern over the 100-year period at a glance.</p>
+<p>Translating a data frame into graphical form—data graphics—is essential for revealing or suggesting patterns. <a href="#fig-playfair" class="quarto-xref">Figure&nbsp;<span>2.1</span></a> gives a clear view of the trade pattern over the 100-year period at a glance.</p>
 <div id="fig-playfair" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-playfair-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1572,10 +2386,10 @@ Figure&nbsp;2.1: William Playfair’s 1801 presentation of year-by-year data on 
 </figcaption>
 </figure>
 </div>
-<p>Making pictures of data is a relatively modern idea. <a href="https://en.wikipedia.org/wiki/William_Playfair">William Playfair</a> (1759-1823) is credited as the inventor of novel graphical forms in which data values are presented graphically rather than as numbers or text. To illustrate, consider the data from the 1700s (<a href="#tbl-playfair-trade" class="quarto-xref">Table&nbsp;<span class="quarto-unresolved-ref">tbl-playfair-trade</span></a>) that Playfair turned into a picture.</p>
-<p>Playfair’s innovation, as in <a href="#fig-playfair" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-playfair</span></a>, was successful because it was powerful. A pattern that may be obscure in the data frame becomes visually apparent to the human viewer. For example, consider the graphic in <a href="#fig-playfair" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-playfair</span></a> displaying data on trade between England and the East Indies in the 1700s. The graphic lets you look up the amount of trade each year, but it also shows patterns, such as the upward <em>trend</em> across the decades.</p>
+<p>Making pictures of data is a relatively modern idea. <a href="https://en.wikipedia.org/wiki/William_Playfair">William Playfair</a> (1759-1823) is credited as the inventor of novel graphical forms in which data values are presented graphically rather than as numbers or text. To illustrate, consider the data from the 1700s (<a href="#tbl-playfair-trade" class="quarto-xref">Table&nbsp;<span>2.1</span></a>) that Playfair turned into a picture.</p>
+<p>Playfair’s innovation, as in <a href="#fig-playfair" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>, was successful because it was powerful. A pattern that may be obscure in the data frame becomes visually apparent to the human viewer. For example, consider the graphic in <a href="#fig-playfair" class="quarto-xref">Figure&nbsp;<span>2.1</span></a> displaying data on trade between England and the East Indies in the 1700s. The graphic lets you look up the amount of trade each year, but it also shows patterns, such as the upward <em>trend</em> across the decades.</p>
 <p>Data graphics can also make it easy to see deviations from trends, for instance, the dip in exports and flattening of imports during 1775-1780.</p>
-<p>Students often encounter various types of data graphics as they progress through elementary and high school. <a href="#fig-textbook-graphs" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-textbook-graphs</span></a> shows a few examples commonly found in textbooks. Remarkably, it’s rare to encounter such textbook graphic types outside of a statistics course.</p>
+<p>Students often encounter various types of data graphics as they progress through elementary and high school. <a href="#fig-textbook-graphs" class="quarto-xref">Figure&nbsp;<span>2.2</span></a> shows a few examples commonly found in textbooks. Remarkably, it’s rare to encounter such textbook graphic types outside of a statistics course.</p>
 <div class="page-columns page-full">
 <div id="fig-textbook-graphs" class="quarto-layout-panel page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
@@ -1632,32 +2446,32 @@ Figure&nbsp;2.1: William Playfair’s 1801 presentation of year-by-year data on 
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-textbook-graphs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.2: Some of the graphics styles often featured in statistics textbooks. <a name="many-plot-formats"><i class="bi bi-link-45deg"></i></a>
+Figure&nbsp;2.2: Some of the graphics styles often featured in statistics textbooks.
 </figcaption>
 </figure>
 </div>
 </div>
 <!-- ![Playfair's pie chart](www/playfair-pie-chart.png)-->
 <!-- ![Playfair's bar chart](www/playfair-barchart.png)-->
-<p>Modern data graphic designers are introducing even more variety; their graphics can be captivating, colorful, dynamic, and informative. Some online examples: <a href="https://flowingdata.com/2015/12/15/a-day-in-the-life-of-americans" target="_blank">how people spend their day</a>, <a href="https://flowingdata.com/2017/01/24/one-dataset-visualized-25-ways" target="_blank">life expectancy</a>, <a href="http://hint.fm/wind/" target="_blank">wind patterns (right now!)</a>, <a href="https://archive.nytimes.com/www.nytimes.com/imagepages/2011/11/06/opinion/06atrocities_timeline.html?action=click&amp;contentCollection=Opinion&amp;module=RelatedCoverage%25C2%25AEion=EndOfArticle&amp;pgtype=article" target="_blank">historical sources of death</a>. The graphical types in <a href="#fig-textbook-graphs" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-textbook-graphs</span></a> were all invented long before computers became available to help us work with data.</p>
+<p>Modern data graphic designers are introducing even more variety; their graphics can be captivating, colorful, dynamic, and informative. Some online examples: <a href="https://flowingdata.com/2015/12/15/a-day-in-the-life-of-americans" target="_blank">how people spend their day</a>, <a href="https://flowingdata.com/2017/01/24/one-dataset-visualized-25-ways" target="_blank">life expectancy</a>, <a href="http://hint.fm/wind/" target="_blank">wind patterns (right now!)</a>, <a href="https://archive.nytimes.com/www.nytimes.com/imagepages/2011/11/06/opinion/06atrocities_timeline.html?action=click&amp;contentCollection=Opinion&amp;module=RelatedCoverage%25C2%25AEion=EndOfArticle&amp;pgtype=article" target="_blank">historical sources of death</a>. The graphical types in <a href="#fig-textbook-graphs" class="quarto-xref">Figure&nbsp;<span>2.2</span></a> were all invented long before computers became available to help us work with data.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-In draft
+<span class="screen-reader-only">Warning</span>In draft
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>The “instructor note” link below is not working.</p>
 </div>
 </div>
-<div class="page-columns page-full"><p>We won’t use such graphical variety in these <em>Lessons</em>.  Instead, we will use a single basic form of graphic—the “<strong>annotated point plot</strong>”—capable of displaying multiple variables simultaneously and which can combine into one view both the raw data and a summary of the patterns found in the data.</p><div class="no-row-height column-margin column-container"><span class="margin-aside"><a href="https://dtkaplan.github.io/Math300blog/Streamlining-graphics">Note to instructors</a></span></div></div>
+<p>We won’t use such graphical variety in these <em>Lessons</em>. https://dtkaplan.github.io/Math300blog/Streamlining-graphics Instead, we will use a single basic form of graphic—the “<strong>annotated point plot</strong>”—capable of displaying multiple variables simultaneously and which can combine into one view both the raw data and a summary of the patterns found in the data.</p>
 <section id="point-plot" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="point-plot">Point plot</h2>
 <div class="page-columns page-full"><p>A <strong>point plot</strong> contains a simple mark—a dot—for each row of a data frame. In its most common form, a point plot displays two selected variables from the data frame. One variable is depicted as the vertical coordinate, and the other as the horizontal coordinate. </p><div class="no-row-height column-margin column-container"><span class="margin-aside">A “point plot” is also known as a “scatter plot.”</span></div></div>
-<p>To illustrate how a point plot relates to the underlying data frame, consider <a href="#tbl-world-cities" class="quarto-xref">Table&nbsp;<span class="quarto-unresolved-ref">tbl-world-cities</span></a>, where the unit of observation is a city. (The data frame is available in R as <code>maps::world.cities</code>.)</p>
+<p>To illustrate how a point plot relates to the underlying data frame, consider <a href="#tbl-world-cities" class="quarto-xref">Table&nbsp;<span>2.2</span></a>, where the unit of observation is a city. (The data frame is available in R as <code>maps::world.cities</code>.)</p>
 <div id="tbl-world-cities" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-world-cities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1666,16 +2480,16 @@ Table&nbsp;2.2: Basic data on cities in the <code>maps::world.cities</code> data
 <div aria-describedby="tbl-world-cities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div style="font-family: Monospace;">
-<table class="lightable-minimal caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">name</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">country.etc</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pop</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">lat</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">long</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">capital</th>
+<th style="text-align: left;">name</th>
+<th style="text-align: left;">country.etc</th>
+<th style="text-align: right;">pop</th>
+<th style="text-align: right;">lat</th>
+<th style="text-align: right;">long</th>
+<th style="text-align: right;">capital</th>
 </tr>
 </thead>
 <tbody>
@@ -1731,11 +2545,12 @@ Table&nbsp;2.2: Basic data on cities in the <code>maps::world.cities</code> data
 </table>
 </div>
 </div>
+</div>
 <p><em>… and so on for 10,000 cities</em></p>
 </div>
-</div></figure>
+</figure>
 </div>
-<p>Since <code>world.cities</code> contains several variables, many possible <em>pairs</em> of variables could be shown in point-plot form. For instance, suppose we choose the <code>lat</code> and <code>long</code> variables, which specify each city’s location in terms of latitude and longitude. <a href="#fig-world-cities" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-world-cities</span></a> shows a point plot of latitude <em>versus</em> longitude for world cities. By convention, the word “versus” in the phrase “latitude versus longitude” marks the role of each variable in the point plot: latitude on the vertical axis and longitude on the horizontal axis.</p>
+<p>Since <code>world.cities</code> contains several variables, many possible <em>pairs</em> of variables could be shown in point-plot form. For instance, suppose we choose the <code>lat</code> and <code>long</code> variables, which specify each city’s location in terms of latitude and longitude. <a href="#fig-world-cities" class="quarto-xref">Figure&nbsp;<span>2.3</span></a> shows a point plot of latitude <em>versus</em> longitude for world cities. By convention, the word “versus” in the phrase “latitude versus longitude” marks the role of each variable in the point plot: latitude on the vertical axis and longitude on the horizontal axis.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-world-cities" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1750,8 +2565,8 @@ Figure&nbsp;2.3: A point plot of the latitude versus longitude of the world’s 
 </div>
 </div>
 </div>
-<p>The dots in <a href="#fig-world-cities" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-world-cities</span></a> hint at some geographical patterns you learned about in geography class. In general, the purpose of a point plot is to hint at patterns in data.</p>
-<p>To show how to construct a point plot, we will work with data on human body shape. The <code>Anthro_F</code> data frame records nineteen different measurements of body shape for each of 184 college-aged women. (See <a href="#tbl-wrist-ankle2" class="quarto-xref">Table&nbsp;<span class="quarto-unresolved-ref">tbl-wrist-ankle2</span></a>)</p>
+<p>The dots in <a href="#fig-world-cities" class="quarto-xref">Figure&nbsp;<span>2.3</span></a> hint at some geographical patterns you learned about in geography class. In general, the purpose of a point plot is to hint at patterns in data.</p>
+<p>To show how to construct a point plot, we will work with data on human body shape. The <code>Anthro_F</code> data frame records nineteen different measurements of body shape for each of 184 college-aged women. (See <a href="#tbl-wrist-ankle2" class="quarto-xref">Table&nbsp;<span>2.3</span></a>)</p>
 <div class="cell" data-and_so_son="... for 184 rows altogether">
 <div id="tbl-wrist-ankle2" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-and_so_son="... for 184 rows altogether">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -1760,18 +2575,18 @@ Table&nbsp;2.3: Some selected variables from the <code>Anthro_F</code> data fram
 </figcaption>
 <div aria-describedby="tbl-wrist-ankle2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div style="font-family: Monospace;">
-<table class="lightable-minimal do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<div class="kable-table">
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">Wrist</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Ankle</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Knee</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Height</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Neck</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Biceps</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Waist</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">BFat</th>
+<th style="text-align: right;">Wrist</th>
+<th style="text-align: right;">Ankle</th>
+<th style="text-align: right;">Knee</th>
+<th style="text-align: right;">Height</th>
+<th style="text-align: right;">Neck</th>
+<th style="text-align: right;">Biceps</th>
+<th style="text-align: right;">Waist</th>
+<th style="text-align: right;">BFat</th>
 </tr>
 </thead>
 <tbody>
@@ -1819,10 +2634,11 @@ Table&nbsp;2.3: Some selected variables from the <code>Anthro_F</code> data fram
 </table>
 </div>
 </div>
-</div></figure>
+</div>
+</figure>
 </div>
 </div>
-<p>In making a point plot of <code>Anthro_F</code>, we have to choose <em>two</em> variables to display. One variable will determine the vertical position of the dots, the other variable will set the horizontal position. For instance, in <a href="#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-wrist-ankle</span></a> we choose <code>Wrist</code> for the vertical position and <code>Ankle</code> for the horizontal position. In words, the plot is “wrist <em>versus</em> ankle,” that is, “vertical <em>versus</em> horizontal.” (The codebook for <code>Anthro_F</code>—available via the R command <code>?&nbsp;Anthro_F</code>—tells us that <code>Ankle</code> is measured as the circumference in centimeters, and similarly for <code>Wrist</code>.)</p>
+<p>In making a point plot of <code>Anthro_F</code>, we have to choose <em>two</em> variables to display. One variable will determine the vertical position of the dots, the other variable will set the horizontal position. For instance, in <a href="L04-Model-annotations.html#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> we choose <code>Wrist</code> for the vertical position and <code>Ankle</code> for the horizontal position. In words, the plot is “wrist <em>versus</em> ankle,” that is, “vertical <em>versus</em> horizontal.” (The codebook for <code>Anthro_F</code>—available via the R command <code>?&nbsp;Anthro_F</code>—tells us that <code>Ankle</code> is measured as the circumference in centimeters, and similarly for <code>Wrist</code>.)</p>
 <div id="fig-wrist-ankle" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-wrist-ankle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1834,8 +2650,8 @@ Figure&nbsp;2.4: A point plot of wrist versus ankle circumference. (Press “Run
 </figcaption>
 </figure>
 </div>
-<p>The pattern seen in <a href="#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-wrist-ankle</span></a> can be described as an upward-sloping cloud. We will develop more formal descriptions of such clouds in later Lessons. But for now, focus on the R command that generated the point plot.</p>
-<p>The point of an R command is to specify what action you want the computer to take. Here, the desired action is to make a point plot based on <code>Anthro_F</code> using the two variables <code>Wrist</code> and <code>Ankle</code>. Look carefully at the command for <a href="#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-wrist-ankle</span></a>:</p>
+<p>The pattern seen in <a href="L04-Model-annotations.html#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> can be described as an upward-sloping cloud. We will develop more formal descriptions of such clouds in later Lessons. But for now, focus on the R command that generated the point plot.</p>
+<p>The point of an R command is to specify what action you want the computer to take. Here, the desired action is to make a point plot based on <code>Anthro_F</code> using the two variables <code>Wrist</code> and <code>Ankle</code>. Look carefully at the command for <a href="L04-Model-annotations.html#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>:</p>
 <p><code>Anthro_F |&gt; point_plot(Wrist ~ Ankle)</code></p>
 <p>The command includes all four of the names involved in the plot:</p>
 <ul>
@@ -1850,16 +2666,16 @@ Figure&nbsp;2.4: A point plot of wrist versus ankle circumference. (Press “Run
 <li><img src="www/tilde.png" class="img-fluid" alt="the tilde">, called “tilde”</li>
 </ul>
 <p>Don’t be daunted by this punctuation, strange though it may seem at first. You will get used to it, since almost all the commands you use in these <em>Lessons</em> will have the same punctuation.</p>
-<p>Highlighting in color helps to identify the different components of the <a href="#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-wrist-ankle</span></a> command:</p>
+<p>Highlighting in color helps to identify the different components of the <a href="L04-Model-annotations.html#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> command:</p>
 <p><a href="www/latex-image-point-plot.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="www/latex-image-point-plot.png" class="img-fluid"></a></p>
 <!--
 $\underbrace{\texttt{Anthro_F}}_\text{data frame}\  \   \color{orange}{\underbrace{\Large\texttt{|}\!\texttt{>}}_{\text{pipe}}} \ \ \    \color{green}{\underbrace{\texttt{app(}}_\texttt{function}}\ 
 \color{blue}{\underbrace{\texttt{Wrist}\ _{\LARGE{\texttt{~}}}\  \texttt{Ankle}}_\text{argument}}\  \color{green}{\texttt{)}}$
 -->
 <div class="page-columns page-full"><p>Most commands in these <em>Lessons</em> start with a data frame named at the start of the command. This is followed by the pipe, which indicates sending the data frame to the next command component. That next component specifies which action to take. By convention, “<strong>Function</strong>” is used rather than “action.” You use differently named functions to carry out different kinds of actions. </p><div class="no-row-height column-margin column-container"><span class="margin-aside">You will need only a handful of function for these <em>Lessons</em>, for instance, <code>point_plot</code>, <code>model_train</code>, <code>conf_interval()</code>, <code>mutate()</code>, <code>summarize()</code>. This Lesson introduces <code>point_plot()</code>. The others will be introduced in later Lessons as we need them.</span></div></div>
-<p>The function name is <em>always</em> followed by an opening parenthesis. Any details about what action to perform go between the opening and the corresponding closing parentheses. In computer terminology, such details are called “<strong>arguments</strong>.” The detail for the <a href="#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-wrist-ankle</span></a> point_plot is the choice of the two variables to be used and which one goes on the vertical axis. This detail is written as a “<strong>tilde expression</strong>.” The tilde expression given as the argument to <code>point_plot()</code> is <code>Wrist ~ Ankle</code>, which can be pronounced as “wrist <em>versus</em> ankle” or `wrist&nbsp;<em>tilde</em>&nbsp;ankle,” as you prefer.</p>
+<p>The function name is <em>always</em> followed by an opening parenthesis. Any details about what action to perform go between the opening and the corresponding closing parentheses. In computer terminology, such details are called “<strong>arguments</strong>.” The detail for the <a href="L04-Model-annotations.html#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> point_plot is the choice of the two variables to be used and which one goes on the vertical axis. This detail is written as a “<strong>tilde expression</strong>.” The tilde expression given as the argument to <code>point_plot()</code> is <code>Wrist ~ Ankle</code>, which can be pronounced as “wrist <em>versus</em> ankle” or `wrist&nbsp;<em>tilde</em>&nbsp;ankle,” as you prefer.</p>
 <div id="lck-2.1" class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1870,13 +2686,9 @@ Learning check&nbsp;2.1
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Fill in the names of variables in the correct place to make a dot plot like <a href="#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-wrist-ankle</span></a> but with <code>Waist</code> on the hortizontal axis and <code>Ankle</code> on the vertical axis.</p>
+<p>Fill in the names of variables in the correct place to make a dot plot like <a href="L04-Model-annotations.html#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> but with <code>Waist</code> on the hortizontal axis and <code>Ankle</code> on the vertical axis.</p>
 <div id="qwebr-insertion-location-2"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<button class="btn btn-light" data-bs-toggle="collapse" data-bs-target="#hintieFIaK">
-Hints
-</button>
-<div id="hintieFIaK" class="collapse card card-body">
 <ol type="1">
 <li><p>As you substitute the variable names in the slots named <code>..vert..</code> and <code>..horiz..</code>, make sure not to erase the tilde character that separates the names. The tilde <img src="www/tilde.png" class="img-fluid"> is essential.</p></li>
 <li><p>The variable named on the left-hand side of the tilde expression will be used for the vertical axis. The right-hand side variable will on the horizontal axis.</p></li>
@@ -1885,9 +2697,8 @@ Hints
 </div>
 </div>
 </div>
-</div>
 <div id="lck-2.2" class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1903,23 +2714,18 @@ Learning check&nbsp;2.2
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="L02-Pointplots_files/figure-html/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="L02-Pointplots_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="L02-Pointplots_files/figure-html/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="L02-Pointplots_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div id="qwebr-insertion-location-3"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<button class="btn btn-light" data-bs-toggle="collapse" data-bs-target="#hintieFIaK">
-Hints
-</button>
-<div id="hintieFIaK" class="collapse card card-body">
 <ol type="1">
 <li><p>The labels on the axes tell which variables are being plotted.</p></li>
 <li><p>Construct a tilde expression that relates the vertical variable to the horizontal variable.</p></li>
 <li><p>Remember the tilde character between the variable names!</p></li>
 </ol>
-</div>
 </div>
 </div>
 </div>
@@ -1929,11 +2735,11 @@ Hints
 <p>Another pronunciation for <img src="www/tilde.png" class="img-fluid"> is “… as a function of ….” So, <code>Wrist&nbsp;~&nbsp;Ankle</code> means “wrist circumference as a function of ankle circumference.” In mathematics, functions are often written using a notation like <span class="math inline">\(f(x)\)</span>. In this notation, <span class="math inline">\(x\)</span> is the <strong>input</strong> to the function <code>f()</code>. The word “input” is used in so many different contexts that it’s helpful to use other technical words to highlight the context.</p>
 <ul>
 <li><p>In <strong>computer notation</strong>, such as <code>f(x)</code> or <code>point_plot(Wrist ~ Knee)</code>, an expression inside the parentheses is called an <strong>argument</strong>. In <code>f(x)</code>, the function is <code>f()</code> and the argument is <code>x</code>. In <code>point_plot(Wrist ~ Knee)</code>, the function is <code>point_plot()</code> and the argument is the tilde expression <code>Wrist ~ Knee</code>.</p></li>
-<li><p>In <strong>statistics</strong>, in the word phrase “wrist circumference as a function of ankle circumference” or, equivalently, the computer expression <code>Wrist ~ Knee</code> referring to the <code>Anthro_F</code> data frame, we say that <code>Knee</code> is an <strong>explanatory variable</strong> and <code>Wrist</code> is the <strong>response variable</strong>. In graphics, such as <a href="#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-wrist-ankle</span></a>, convention dictates that the response variable is shown along the vertical axis and the explanatory is shown along the horizontal axis.</p></li>
+<li><p>In <strong>statistics</strong>, in the word phrase “wrist circumference as a function of ankle circumference” or, equivalently, the computer expression <code>Wrist ~ Knee</code> referring to the <code>Anthro_F</code> data frame, we say that <code>Knee</code> is an <strong>explanatory variable</strong> and <code>Wrist</code> is the <strong>response variable</strong>. In graphics, such as <a href="L04-Model-annotations.html#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>, convention dictates that the response variable is shown along the vertical axis and the explanatory is shown along the horizontal axis.</p></li>
 </ul>
-<p>In <a href="#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-wrist-ankle</span></a>, why did we choose <code>Ankle</code> as the explanatory variable and <code>Wrist</code> as the response variable for this example? No particular reason. We could equally well have chosen any of the <code>Anthro_F</code> variables in either role, depending on our interest. Typically, the statistical thinker will examine several different pairs to gain an understanding of how the various variables are related to one another.</p>
+<p>In <a href="L04-Model-annotations.html#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>, why did we choose <code>Ankle</code> as the explanatory variable and <code>Wrist</code> as the response variable for this example? No particular reason. We could equally well have chosen any of the <code>Anthro_F</code> variables in either role, depending on our interest. Typically, the statistical thinker will examine several different pairs to gain an understanding of how the various variables are related to one another.</p>
 <div id="lck-2.3" class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1956,19 +2762,16 @@ Learning check&nbsp;2.3
 </section>
 <section id="categorical-variables-and-jittering" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="categorical-variables-and-jittering">Categorical variables and jittering</h2>
-<p>In the previous example, the point_plot of <code>Wrist</code> <em>versus</em> <code>Ankle</code>, both variables are <strong>quantitative</strong>: the respective joints’ circumference (in cm). point-plots are also suited to <strong>categorical</strong> variables. For example, <a href="#fig-mass-species" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-species</span></a> shows a pair of point plots made from the <code>Penguins</code> data frame. The unit of observation is an individual penguin. The selected explanatory variable, <code>species</code>, is categorical. The response variable, <code>mass</code>, is quantitative.</p>
+<p>In the previous example, the point_plot of <code>Wrist</code> <em>versus</em> <code>Ankle</code>, both variables are <strong>quantitative</strong>: the respective joints’ circumference (in cm). point-plots are also suited to <strong>categorical</strong> variables. For example, <a href="#fig-mass-species" class="quarto-xref">Figure&nbsp;<span>2.5</span></a> shows a pair of point plots made from the <code>Penguins</code> data frame. The unit of observation is an individual penguin. The selected explanatory variable, <code>species</code>, is categorical. The response variable, <code>mass</code>, is quantitative.</p>
 <div id="fig-mass-species" class="column-page-right quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mass-species-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div>
-
-</div>
 <div class="cell quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="L02-Pointplots_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Without jittering"><img src="L02-Pointplots_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="L02-Pointplots_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Without jittering"><img src="L02-Pointplots_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></a></p>
 <figcaption>Without jittering</figcaption>
 </figure>
 </div>
@@ -1976,7 +2779,7 @@ Learning check&nbsp;2.3
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="L02-Pointplots_files/figure-html/unnamed-chunk-7-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="With jittering"><img src="L02-Pointplots_files/figure-html/unnamed-chunk-7-2.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="L02-Pointplots_files/figure-html/unnamed-chunk-5-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="With jittering"><img src="L02-Pointplots_files/figure-html/unnamed-chunk-5-2.png" class="img-fluid figure-img" width="672"></a></p>
 <figcaption>With jittering</figcaption>
 </figure>
 </div>
@@ -1989,14 +2792,14 @@ Figure&nbsp;2.5: The body mass of individuals of different species of penguins.
 </figcaption>
 </figure>
 </div>
-<p>When a categorical variable is used in a plot, the positions on the axis are labelled with the levels of the variable. “Adelie,” “Chinstrap,” and “Gentoo” in the explanatory variable of <a href="#fig-mass-species" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-species</span></a>.</p>
+<p>When a categorical variable is used in a plot, the positions on the axis are labelled with the levels of the variable. “Adelie,” “Chinstrap,” and “Gentoo” in the explanatory variable of <a href="#fig-mass-species" class="quarto-xref">Figure&nbsp;<span>2.5</span></a>.</p>
 <p>When an axis represents a <strong>quantitative</strong> variable, every possible position on that axis refers to a specific value. For instance, the Adelie penguins range between 2850 and 4775 grams. On the vertical axis itself, marks are made at 3000 and 4000 grams, but we know that every position in between those marks corresponds proportionately to a specific numerical value.</p>
-<p>In contrast, when an axis represents a <strong>categorical</strong> variable, positions are marked for each level of that variable. But positions in between marks are not referring to fictitious “levels” that do not appear in the data. For instance, the position on the horizontal axis in <a href="#fig-mass-species" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-species</span></a> that’s halfway between Adelie and Chinstrap is <em>not</em> reserved for individual penguins whose species is a mixture of Adelie and Chinstrap; every value of a categorical variables is one of the levels, which are discrete. There are no such penguins! (Or, at least, the concept of “species” doesn’t admit of such.)</p>
-<p>Using a coordinate axis to represent discrete categories makes common sense, but we are left with the issue of interpreting the space between those categories. In <a href="#fig-mass-species" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-species</span></a> (left) the point plot has been made ignoring the space between categories. Every specimen is lined up directly above the corresponding level. The graphical result is that it’s hard to identify a single specimen since the dots are plotted on top of one another..</p>
-<p>“<strong>Jittering</strong>” is a simple graphical technique that uses the space between the levels to spread out the dots at random, as in <a href="#fig-mass-species" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-species</span></a> (right). This dramatically reduces overlap and facilitates seeing the individual specimens. Recognize, however, that the precise jittered position of a specimen does not carry information about that specimen. All of the specimens in the column of jittered dots above “Adelie” are the same with respect to species, even though they may have different <code>mass</code>.</p>
+<p>In contrast, when an axis represents a <strong>categorical</strong> variable, positions are marked for each level of that variable. But positions in between marks are not referring to fictitious “levels” that do not appear in the data. For instance, the position on the horizontal axis in <a href="#fig-mass-species" class="quarto-xref">Figure&nbsp;<span>2.5</span></a> that’s halfway between Adelie and Chinstrap is <em>not</em> reserved for individual penguins whose species is a mixture of Adelie and Chinstrap; every value of a categorical variables is one of the levels, which are discrete. There are no such penguins! (Or, at least, the concept of “species” doesn’t admit of such.)</p>
+<p>Using a coordinate axis to represent discrete categories makes common sense, but we are left with the issue of interpreting the space between those categories. In <a href="#fig-mass-species" class="quarto-xref">Figure&nbsp;<span>2.5</span></a> (left) the point plot has been made ignoring the space between categories. Every specimen is lined up directly above the corresponding level. The graphical result is that it’s hard to identify a single specimen since the dots are plotted on top of one another..</p>
+<p>“<strong>Jittering</strong>” is a simple graphical technique that uses the space between the levels to spread out the dots at random, as in <a href="#fig-mass-species" class="quarto-xref">Figure&nbsp;<span>2.5</span></a> (right). This dramatically reduces overlap and facilitates seeing the individual specimens. Recognize, however, that the precise jittered position of a specimen does not carry information about that specimen. All of the specimens in the column of jittered dots above “Adelie” are the same with respect to species, even though they may have different <code>mass</code>.</p>
 <p>The <code>point_plot()</code> function automatically uses jittering when positioning in graphical space the values of categorical variables.</p>
 <div id="lck-2.4" class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2013,30 +2816,15 @@ Learning check&nbsp;2.4
 <ol type="a">
 <li>Which of the variables in <code>apgar5 ~ eclampsia</code> is being jittered?</li>
 </ol>
-<button class="btn btn-light" data-bs-toggle="collapse" data-bs-target="#hintieFIaK">
-Answer
-</button>
-<div id="hintieFIaK" class="collapse card card-body">
 <p><code>eclapsia</code> is a categorical variable so the data points are jittered horizontally. <code>apgar5</code> is numerical, so not jittered. Note that at each value of <code>apgar5</code> the points are arranged in a horizontal line; there is no vertical spread</p>
-</div>
 <ol start="2" type="a">
 <li>Is jittering used when plotting <code>weight ~ meduc</code>?</li>
 </ol>
-<button class="btn btn-light" data-bs-toggle="collapse" data-bs-target="#hintcXshjv">
-Answer
-</button>
-<div id="hintcXshjv" class="collapse card card-body">
 <p><code>meduc</code> is a categorical variable and therefore jittered. Weight, a quantitative variable, is not jittered.</p>
-</div>
 <ol start="3" type="a">
 <li>Which of the variables in <code>induction ~ fage</code> is being jittered?</li>
 </ol>
-<button class="btn btn-light" data-bs-toggle="collapse" data-bs-target="#hintSaoDP2">
-Answer
-</button>
-<div id="hintSaoDP2" class="collapse card card-body">
 <p><code>induction</code> is jittered. The data points are scattered vertically in a band around each of the categorical levels, “Y”, “N”, and NA.</p>
-</div>
 </div>
 </div>
 </div>
@@ -2044,18 +2832,18 @@ Answer
 <section id="color-and-faceting" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="color-and-faceting">Color and faceting</h2>
 <p>Often, there will be more than one explanatory variable of interest. A penguins mass might not just be a matter of species; there are bigger and smaller individuals within any species. Perhaps, for instance, the body <em>shape</em>—not just size—is different for the different species. One way to investigate this possibility is to display body <code>mass</code> as explained by <em>both</em> species and, say, <code>bill_length</code>.</p>
-<p>To specify that there are two explanatory variables, place their both their names on the right-hand side of the tilde expression, separating the names with a <code>+</code> or a <code>*</code>. <a href="#fig-mass-bill-species" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-bill-species</span></a>(a) shows a point plot made with two explanatory variables.</p>
+<p>To specify that there are two explanatory variables, place their both their names on the right-hand side of the tilde expression, separating the names with a <code>+</code> or a <code>*</code>. <a href="#fig-mass-bill-species" class="quarto-xref">Figure&nbsp;<span>2.6</span></a>(a) shows a point plot made with two explanatory variables.</p>
 <div id="fig-mass-bill-species" class="column-page-right quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mass-bill-species-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Penguins <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(mass <span class="sc">~</span> bill_length <span class="sc">+</span> species)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Penguins <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(mass <span class="sc">~</span> bill_length <span class="sc">+</span> species <span class="sc">+</span> sex)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Penguins <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(mass <span class="sc">~</span> bill_length <span class="sc">+</span> species)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Penguins <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(mass <span class="sc">~</span> bill_length <span class="sc">+</span> species <span class="sc">+</span> sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="L02-Pointplots_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="two explanatory variables"><img src="L02-Pointplots_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="L02-Pointplots_files/figure-html/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="two explanatory variables"><img src="L02-Pointplots_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></a></p>
 <figcaption>two explanatory variables</figcaption>
 </figure>
 </div>
@@ -2063,7 +2851,7 @@ Answer
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="L02-Pointplots_files/figure-html/unnamed-chunk-8-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="three explanatory variables"><img src="L02-Pointplots_files/figure-html/unnamed-chunk-8-2.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="L02-Pointplots_files/figure-html/unnamed-chunk-6-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="three explanatory variables"><img src="L02-Pointplots_files/figure-html/unnamed-chunk-6-2.png" class="img-fluid figure-img" width="672"></a></p>
 <figcaption>three explanatory variables</figcaption>
 </figure>
 </div>
@@ -2076,37 +2864,37 @@ Figure&nbsp;2.6: Point plots involving multiple explanatory variables.
 </figcaption>
 </figure>
 </div>
-<p><a href="#fig-mass-bill-species" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-bill-species</span></a>(b) involves three variables. Consequently each dot has three different graphical attributes:</p>
+<p><a href="#fig-mass-bill-species" class="quarto-xref">Figure&nbsp;<span>2.6</span></a>(b) involves three variables. Consequently each dot has three different graphical attributes:</p>
 <ul>
 <li>position in space along the vertical axis. This is denoted as <strong>y</strong>.</li>
 <li>position in space along the horizontal axis. This is denoted as <strong>x</strong>.</li>
 <li>color, denoted, naturally enough, as <strong>color</strong>.</li>
 </ul>
-<p>In order to avoid long-winded sentences involving phrases like “the horizontal axis represents ….” we use the word <strong>mapped</strong><a href="Glossary.html#def-mapped-to" class="quarto-xref" target="popup" onclick="window.open('Glossary.html#def-mapped-to', 'popup', 'width=500, height=300'); return false;"><sup><i class="bi bi-card-text"></i></sup></a> . For instance, in <a href="#fig-mass-bill-species" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-bill-species</span></a>, <code>mass</code> is mapped to y, <code>bill_length</code> is mapped to x, and <code>species</code> is mapped to color. Each mapping has a <strong>scale</strong> that translates the graphical property to a numerical or, in the case of color, categorical value.</p>
-<p><code>point_plot()</code> has been arranged so that the order of variable names in the tilde expression argument, <code>mass ~ bill_length + species</code>, exactly determines the mappings of variables to graphical properties. The response variable—that is, the variable named on the left-hand side of the tilde expression—is always mapped to y. The first variable on the right-hand side—<code>bill_length</code> in Figure <a href="#fig-mass-bill-species" class="quarto-xref"><span class="quarto-unresolved-ref ref-noprefix">fig-mass-bill-species</span></a>—is always mapped to x. The second variable named on the right-hand side is always mapped to color.</p>
-<p>In <a href="#fig-mass-bill-species" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-bill-species</span></a>(right), four variables are shown: the response <code>mass</code> as well as the three explanatory variables <code>bill_length</code>, <code>species</code>, and <code>sex</code>. Each variable needs to be mapped to a unique graphical property. <code>point_plot()</code> maps the third explanatory variable (if any) to a property called “<strong>facet</strong>.” Facets are drawn as separate sub-panels. The scale for the mapping to facet consists of the labels at the top of each facet.</p>
-<p>With <code>point_plot()</code>, different but closely related graphs of the same data can be made by swapping the order of variables named in the tilde expression. To illustrate, <a href="#fig-mass-bill-species-sex2" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-bill-species-sex2</span></a> reverses the mappings <code>sex</code> and <code>species</code> compared to <a href="#fig-mass-bill-species" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-bill-species</span></a>(right). The data are the same in the two plots, but the different orderings of explanatory variables emphasize different aspects of the relationship among the variables. For instance, in <a href="#fig-mass-bill-species-sex2" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-bill-species-sex2</span></a> it’s easier to see that the sexes of each species differ in both mass and bill length. Chinstrap males and females have bill lengths that are the most distinct from one another.</p>
+<p>In order to avoid long-winded sentences involving phrases like “the horizontal axis represents ….” we use the word <strong>mapped</strong>. For instance, in <a href="#fig-mass-bill-species" class="quarto-xref">Figure&nbsp;<span>2.6</span></a>, <code>mass</code> is mapped to y, <code>bill_length</code> is mapped to x, and <code>species</code> is mapped to color. Each mapping has a <strong>scale</strong> that translates the graphical property to a numerical or, in the case of color, categorical value.</p>
+<p><code>point_plot()</code> has been arranged so that the order of variable names in the tilde expression argument, <code>mass ~ bill_length + species</code>, exactly determines the mappings of variables to graphical properties. The response variable—that is, the variable named on the left-hand side of the tilde expression—is always mapped to y. The first variable on the right-hand side—<code>bill_length</code> in Figure <a href="#fig-mass-bill-species" class="quarto-xref"><span>2.6</span></a>—is always mapped to x. The second variable named on the right-hand side is always mapped to color.</p>
+<p>In <a href="#fig-mass-bill-species" class="quarto-xref">Figure&nbsp;<span>2.6</span></a>(right), four variables are shown: the response <code>mass</code> as well as the three explanatory variables <code>bill_length</code>, <code>species</code>, and <code>sex</code>. Each variable needs to be mapped to a unique graphical property. <code>point_plot()</code> maps the third explanatory variable (if any) to a property called “<strong>facet</strong>.” Facets are drawn as separate sub-panels. The scale for the mapping to facet consists of the labels at the top of each facet.</p>
+<p>With <code>point_plot()</code>, different but closely related graphs of the same data can be made by swapping the order of variables named in the tilde expression. To illustrate, <a href="#fig-mass-bill-species-sex2" class="quarto-xref">Figure&nbsp;<span>2.7</span></a> reverses the mappings <code>sex</code> and <code>species</code> compared to <a href="#fig-mass-bill-species" class="quarto-xref">Figure&nbsp;<span>2.6</span></a>(right). The data are the same in the two plots, but the different orderings of explanatory variables emphasize different aspects of the relationship among the variables. For instance, in <a href="#fig-mass-bill-species-sex2" class="quarto-xref">Figure&nbsp;<span>2.7</span></a> it’s easier to see that the sexes of each species differ in both mass and bill length. Chinstrap males and females have bill lengths that are the most distinct from one another.</p>
 <div id="fig-mass-bill-species-sex2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mass-bill-species-sex2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Penguins <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(mass <span class="sc">~</span> bill_length <span class="sc">+</span> sex <span class="sc">+</span> species)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Penguins <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(mass <span class="sc">~</span> bill_length <span class="sc">+</span> sex <span class="sc">+</span> species)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="L02-Pointplots_files/figure-html/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;2.7: The same data as in Figure&nbsp;fig-mass-bill-species(b), but with sex mapped to color and species mapped to facet. This changes the visual impression created."><img src="L02-Pointplots_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="L02-Pointplots_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;2.7: The same data as in Figure&nbsp;fig-mass-bill-species(b), but with sex mapped to color and species mapped to facet. This changes the visual impression created."><img src="L02-Pointplots_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mass-bill-species-sex2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.7: The same data as in <a href="#fig-mass-bill-species" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-bill-species</span></a>(b), but with <code>sex</code> mapped to color and <code>species</code> mapped to facet. This changes the visual impression created.
+Figure&nbsp;2.7: The same data as in <a href="#fig-mass-bill-species" class="quarto-xref">Figure&nbsp;<span>2.6</span></a>(b), but with <code>sex</code> mapped to color and <code>species</code> mapped to facet. This changes the visual impression created.
 </figcaption>
 </figure>
 </div>
 <div id="lck-2.5" class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2117,7 +2905,7 @@ Learning check&nbsp;2.5
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>When there are multiple explanatory variables, the mappings to x, color, and facet strongly influence the interpretability of a point plot. In the following chunk, based on <a href="#fig-mass-bill-species-sex2" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mass-bill-species-sex2</span></a>, try several different arrangements of the explanatory variables. Pick the one you find most informative. (You need only to edit line three of the chunk. Leave the response variable as <code>mass</code>.)</p>
+<p>When there are multiple explanatory variables, the mappings to x, color, and facet strongly influence the interpretability of a point plot. In the following chunk, based on <a href="#fig-mass-bill-species-sex2" class="quarto-xref">Figure&nbsp;<span>2.7</span></a>, try several different arrangements of the explanatory variables. Pick the one you find most informative. (You need only to edit line three of the chunk. Leave the response variable as <code>mass</code>.)</p>
 <div id="qwebr-insertion-location-5"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </div>
@@ -2126,8 +2914,8 @@ Learning check&nbsp;2.5
 </section>
 <section id="graphical-annotations" class="level2">
 <h2 class="anchored" data-anchor-id="graphical-annotations">Graphical annotations</h2>
-<p>We can enhance our interpretion of patterns in the dots of a point plot by <em>adding “notes”</em> to the graphic, in other words, “<strong>annotating</strong>” the graphic. Lessons <a href="#sec-variation-and-distribution" class="quarto-xref"><span class="quarto-unresolved-ref ref-noprefix">sec-variation-and-distribution</span></a> and <a href="#sec-model-annotation" class="quarto-xref"><span class="quarto-unresolved-ref ref-noprefix">sec-model-annotation</span></a> introduce different formats of statistical annotations that highlight different features of the data.</p>
-<p>Here, to illustrate what we mean by a graphical annotation, we will use a familiar non-statistical annotation. <a href="#fig-cities-with-continents" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-cities-with-continents</span></a> replots the locations of world cities with an annotation showing continents and islands.</p>
+<p>We can enhance our interpretion of patterns in the dots of a point plot by <em>adding “notes”</em> to the graphic, in other words, “<strong>annotating</strong>” the graphic. Lessons <a href="L03-Variation-and-distribution.html" class="quarto-xref"><span>3</span></a> and <a href="L04-Model-annotations.html" class="quarto-xref"><span>4</span></a> introduce different formats of statistical annotations that highlight different features of the data.</p>
+<p>Here, to illustrate what we mean by a graphical annotation, we will use a familiar non-statistical annotation. <a href="#fig-cities-with-continents" class="quarto-xref">Figure&nbsp;<span>2.8</span></a> replots the locations of world cities with an annotation showing continents and islands.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-cities-with-continents" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2142,7 +2930,7 @@ Figure&nbsp;2.8: The latitude and longitude of the world’s 250 biggest cities 
 </div>
 </div>
 </div>
-<p>Data shown without an annotation (<a href="#fig-world-cities" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-world-cities</span></a>) may suggest a pattern. Adding an appropriate annotation enables you to judge the existence with the intuited pattern with much more confidence or, conversely, reject the pattern as a cloud-like illusion.</p>
+<p>Data shown without an annotation (<a href="#fig-world-cities" class="quarto-xref">Figure&nbsp;<span>2.3</span></a>) may suggest a pattern. Adding an appropriate annotation enables you to judge the existence with the intuited pattern with much more confidence or, conversely, reject the pattern as a cloud-like illusion.</p>
 </section>
 <section id="exercises" class="level2">
 <h2 class="anchored" data-anchor-id="exercises">Exercises</h2>
@@ -2150,7 +2938,7 @@ Figure&nbsp;2.8: The latitude and longitude of the world’s 250 biggest cities 
 by emit_exercise_markup().-->
 <div id="exr-Q02-100" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2.1</strong></span> Make this plot:</p>
-<div id="qwebr-insertion-location-6"></div>
+<div id="qwebr-insertion-location-10"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Each dot reflects one row of the <code>Anthro_F</code> data frame and is placed at coordinate (<code>Ankle</code>, <code>Wrist</code>). Here are three rows selected from <code>Anthro_F</code>.</p>
 <div class="cell">
@@ -2194,12 +2982,12 @@ by emit_exercise_markup().-->
 </div>
 <p>Locate (by eye) the three corresponding dots in the <a href="#fig-wrist-ankle" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-wrist-ankle</span></a> point plot.</p>
 <p><a name="Q02-100"><i class="bi bi-card-text"></i>id=Q02-100</a></p>
-</div>
+</div></div>
 <hr>
 <div id="exr-Q02-101" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2.2</strong></span> Here are two graphs of the <code>Anthro_F</code> data:</p>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Anthro_F <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(Forearm <span class="sc">~</span> Height)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Anthro_F <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(Wrist <span class="sc">~</span> Ankle)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Anthro_F <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(Forearm <span class="sc">~</span> Height)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>Anthro_F <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(Wrist <span class="sc">~</span> Ankle)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div id="fig-two-clouds-anthro" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-two-clouds-anthro-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2350,7 +3138,7 @@ Figure&nbsp;2.11
 </figcaption>
 </figure>
 </div>
-<div id="qwebr-insertion-location-7"></div>
+<div id="qwebr-insertion-location-11"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <ul>
 <li>Graph A: <span style="color: grey; font-style: italic;"><em>Answer</em>: <code>outcome ~ smoker</code></span></li>
@@ -2451,8 +3239,8 @@ Figure&nbsp;2.12: Two views of the <code>Clock_auction</code> data frame
 <p><span class="theorem-title"><strong>Exercise 2.9</strong></span> &nbsp;</p>
 <!-- Q02-105 -->
 <p>Here are two point plots that differ only in the way the explanatory variables are mapped to graphical properties.</p>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Galton <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(height <span class="sc">~</span> mother <span class="sc">+</span> sex)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>Galton <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(height <span class="sc">~</span> sex <span class="sc">+</span> mother)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Galton <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(height <span class="sc">~</span> mother <span class="sc">+</span> sex)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>Galton <span class="sc">|&gt;</span> <span class="fu">point_plot</span>(height <span class="sc">~</span> sex <span class="sc">+</span> mother)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div id="fig-galton-two-ex" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-galton-two-ex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2501,16 +3289,16 @@ Figure&nbsp;2.13: Two views of the <code>height</code>, <code>mother</code>, and
 <li><p>Make a list of the tilde expressions corresponding to the six different graphical frames using these variables.</p></li>
 <li><p>Plot each one of the six possible graphical frames. From these choose one—whichever you like best—and use it to explain in graphical, everyday terms, how BMI is related to height and weight.</p></li>
 </ol>
-<div id="qwebr-insertion-location-8"></div>
+<div id="qwebr-insertion-location-12"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p><a name="Q02-106"><i class="bi bi-card-text"></i>id=Q02-106</a></p>
 </div>
 <hr>
-</div></section>
+</section>
 <section id="enrichment-topics" class="level2">
 <h2 class="anchored" data-anchor-id="enrichment-topics">Enrichment topics</h2>
 <div id="enr-axis-labels" class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2522,22 +3310,22 @@ Enrichment topic&nbsp;2.1: Proper labels for graphical scales
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>It’s very easy to use <code>point_plot()</code> to draw a graph, but the resulting graph often violates standards for good communication. For instance, make this graph:</p>
-<div id="qwebr-insertion-location-9"></div>
+<div id="qwebr-insertion-location-6"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>The y-axis is labeled “price”, the x-axis “bidders,” and the color scale “age.”</p>
 <p>It’s good practice to label axes so that the units of the quantity are shown clearly. Referring to the documentation for <code>Clock_auction</code>, the units of <code>price</code> are US dollars, the units of <code>age</code> are years, and <code>bidders</code> is a count of the number of people who put in bids for the particular clock. A good choice for the labels in the plot would be: y-axis: “Price (USD)” x-axis: “Number of bidders” color: “Clock age (yrs)”</p>
 <p>The <code>add_plot_labels()</code> function allows you to enforce your own choices of labels. To see it in action, modify your code in the previous chunk to look like this:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Clock_auction <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">point_plot</span>(price <span class="sc">~</span> bidders <span class="sc">+</span> age) <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_plot_labels</span>(<span class="at">y =</span> <span class="st">"Price (USD)"</span>, </span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">x =</span> <span class="st">"Number of bidders"</span>, </span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">color =</span> <span class="st">"Clock age (yrs)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Clock_auction <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">point_plot</span>(price <span class="sc">~</span> bidders <span class="sc">+</span> age) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_plot_labels</span>(<span class="at">y =</span> <span class="st">"Price (USD)"</span>, </span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">x =</span> <span class="st">"Number of bidders"</span>, </span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">color =</span> <span class="st">"Clock age (yrs)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The examples in these Lessons tend not to apply the accepted conventions for labels. Instead, we typically use simply the name of the variable. That makes it easier for you to figure out how any particular graph was made. And you can always look at the documentation to find out about units, etc. That might be appropriate in the context of these Lessons. But, more generally, when communicating with people, labels on scales ought to be more informative than just the variable name.</p>
 </div>
 </div>
 </div>
 <div id="enr-pointplot-extras" class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2549,7 +3337,7 @@ Enrichment topic&nbsp;2.2: More control over point plots
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Consider the relationship between the duration of pregnancy and the birth weight of the baby. Here’s a basic plot:</p>
-<div id="qwebr-insertion-location-10"></div>
+<div id="qwebr-insertion-location-7"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>The cloud of points resembles a fish. The long tail corresponds to extremely to moderately pre-mature babies.</p>
 <p>Notice that <code>duration</code> has not been jittered. That’s because it is a quantitative variable. But jittering would be appropriate because the vertical stripes are an artifact of round duration to the nearest week.</p>
@@ -2558,11 +3346,11 @@ Enrichment topic&nbsp;2.2: More control over point plots
 <p>A good way to deal with the over-plotting is by making the dots transluscent. Do this by adding yet another argument, <code>point_ink = 0.1</code>. The number refers to the degree of translucency: 0 means completely transparent, 1 means completely opaque. There are so many data points that a <code>point_ink</code> value of 0.1 is actually quite large. Try making it smaller until you can easily see which value of duration is most common.</p>
 <p>The “best” choice of transparency depends on what you are focusing on. To see the most common duration, a very low value of <code>point_ink</code> is called for. But such a low value would be counter-productive if the interest is in pre-mature babies.</p>
 <p>Now consider the issue of twins. The <code>plurality</code> variable records such information.</p>
-<div id="qwebr-insertion-location-11"></div>
+<div id="qwebr-insertion-location-8"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Conventional wisdom is that wwins tend to be lower in birth weight than singletons. Twins also tend to be born somewhat earlier than singletons. Can we see this in the data?</p>
 <p>Here’s a possible graphic:</p>
-<div id="qwebr-insertion-location-12"></div>
+<div id="qwebr-insertion-location-9"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>We had to increase <code>point_ink</code> to 0.5 in order to see the twins individually. But how do we know if the high-weight twins are hidden by the singletons, who are the vast majority.</p>
 <p>Let’s try improving the plot by showing the different pluralities side by side. You can do this by modifying the tilde expression for <code>point_plot()</code> to <code>weight ~ duration + 1 + plurality</code>. This may look odd, but when you try it, you’ll see immediately why it makes sense.</p>
@@ -2571,7 +3359,7 @@ Enrichment topic&nbsp;2.2: More control over point plots
 <li>Do twins tend to be lighter at birth and/or have shorter duration of pregancy?</li>
 <li>Looking at, say, 37 weeks duration for both singletons and twins, are the twins birth weights still discernably lower? This sort of examination is usually described as “holding constant” a variable. “Holding constant” will be a major theme of these Lessons.</li>
 </ol>
-<p>We will return to the question of how best to display these data in <a href="#exr-06-900" class="quarto-xref">Exercise&nbsp;<span class="quarto-unresolved-ref">exr-06-900</span></a>. We will need some new tools.</p>
+<p>We will return to the question of how best to display these data in <span class="quarto-unresolved-ref">?exr-06-900</span>. We will need some new tools.</p>
 </div>
 </div>
 </div>
@@ -2581,239 +3369,306 @@ Enrichment topic&nbsp;2.2: More control over point plots
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    // For code content inside modals, clipBoardJS needs to be initialized with a container option
-    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      // TODO in 1.5, we should make sure this works without a callout special case
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -2821,65 +3676,55 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
             }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
             const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
             const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
             let div = window.document.getElementById("code-annotation-line-highlight");
             if (div === null) {
               div = window.document.createElement("div");
@@ -2887,9 +3732,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
               div.style.position = 'absolute';
               parent.appendChild(div);
             }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
             let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
             if (gutterDiv === null) {
               gutterDiv = window.document.createElement("div");
@@ -2899,147 +3742,149 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
               const gutter = codeCell.querySelector('.code-annotation-gutter');
               gutter.appendChild(gutterDiv);
             }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
           }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
-      for (let i=0; i<annoteTargets.length; i++) {
-        const annoteTarget = annoteTargets[i];
-        const targetCell = annoteTarget.getAttribute("data-target-cell");
-        const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
-        const contentFn = () => {
-          const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-          if (content) {
-            const tipContent = content.cloneNode(true);
-            tipContent.classList.add("code-annotation-tip-content");
-            return tipContent.outerHTML;
-          }
-        }
-        const config = {
-          allowHTML: true,
-          content: contentFn,
-          onShow: (instance) => {
-            selectCodeLines(instance.reference);
-            instance.reference.classList.add('code-annotation-active');
-            window.tippy.hideAll();
-          },
-          onHide: (instance) => {
-            unselectCodeLines();
-            instance.reference.classList.remove('code-annotation-active');
-          },
-          maxWidth: 300,
-          delay: [50, 0],
-          duration: [200, 0],
-          offset: [5, 10],
-          arrow: true,
-          appendTo: function(el) {
-            return el.parentElement.parentElement.parentElement;
-          },
-          interactive: true,
-          interactiveBorder: 10,
-          theme: 'quarto',
-          placement: 'right',
-          popperOptions: {
-            modifiers: [
-            {
-              name: 'flip',
-              options: {
-                flipVariations: false, // true by default
-                allowedAutoPlacements: ['right'],
-                fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
-              },
-            },
-            {
-              name: 'preventOverflow',
-              options: {
-                mainAxis: false,
-                altAxis: false
-              }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
             }
-            ]        
-          }      
+          });
+          selectedAnnoteEl = undefined;
         };
-        window.tippy(annoteTarget, config); 
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
           }
-          popup.appendChild(citeDiv);
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+        for (let i=0; i<annoteTargets.length; i++) {
+          const annoteTarget = annoteTargets[i];
+          const targetCell = annoteTarget.getAttribute("data-target-cell");
+          const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+          const contentFn = () => {
+            const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+            if (content) {
+              const tipContent = content.cloneNode(true);
+              tipContent.classList.add("code-annotation-tip-content");
+              return tipContent.outerHTML;
+            }
+          }
+          const config = {
+            allowHTML: true,
+            content: contentFn,
+            onShow: (instance) => {
+              selectCodeLines(instance.reference);
+              instance.reference.classList.add('code-annotation-active');
+              window.tippy.hideAll();
+            },
+            onHide: (instance) => {
+              unselectCodeLines();
+              instance.reference.classList.remove('code-annotation-active');
+            },
+            maxWidth: 300,
+            delay: [50, 0],
+            duration: [200, 0],
+            offset: [5, 10],
+            arrow: true,
+            appendTo: function(el) {
+              return el.parentElement.parentElement.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'quarto',
+            placement: 'right',
+            plugins: [hideOnEscAndFocusOut],
+            popperOptions: {
+              modifiers: [
+              {
+                name: 'flip',
+                options: {
+                  flipVariations: false, // true by default
+                  allowedAutoPlacements: ['right'],
+                  fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                },
+              },
+              {
+                name: 'preventOverflow',
+                options: {
+                  mainAxis: false,
+                  altAxis: false
+                }
+              }
+              ]        
+            }      
+          };
+          window.tippy(annoteTarget, config); 
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
         });
-        return popup.innerHTML;
-      });
+      }
     }
-  }
-});
-</script>
-<nav class="page-navigation">
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./L01-Data-frames.html" class="pagination-link" aria-label="Data frames">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Data frames</span></span>
@@ -3133,6 +3978,10 @@ qwebrInstance.then(
           break;
         case 'setup':
           const activeDiv = document.getElementById(`qwebr-noninteractive-setup-area-${qwebrCounter}`);
+
+          // Store code in history
+          qwebrLogCodeToHistory(cellCode, entry.options);
+
           // Run the code in a non-interactive state with all output thrown away
           await mainWebR.evalRVoid(`${cellCode}`);
           break;
@@ -3164,7 +4013,7 @@ qwebrInstance.then(
   }
 );
 </script>
-<script>var lightboxQuarto = GLightbox({"descPosition":"bottom","closeEffect":"zoom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
