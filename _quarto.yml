@@ -20,7 +20,7 @@ crossref:
       reference-prefix: "Enrichment topic"
     - key: lck
       kind: float
-      reference-prefix: "Learning check"
+      reference-prefix: "Tip"
 
 
 book:
