@@ -1203,8 +1203,8 @@ by emit_exercise_markup().-->
 <p>To illustrate the use of <code>model_train()</code> we will remake the models from <a href="#sec-two-explanatory-variables" class="quarto-xref"><span class="quarto-unresolved-ref">sec-two-explanatory-variables</span></a> and graph the models (on top of the training data) using <code>model_plot()</code>.</p>
 <p><strong>Two categorical explanatory variables</strong> as in <a href="#fig-cat-cat" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-cat-cat</span></a>.</p>
 <div class="cell page-columns page-full">
-<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>Mod1 <span class="ot">&lt;-</span> Whickham <span class="sc">|&gt;</span> <span class="fu">model_train</span>(age <span class="sc">~</span> smoker <span class="sc">+</span> outcome) </span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">model_plot</span>(Mod1)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>Mod1 <span class="ot">&lt;-</span> Whickham <span class="sc">|&gt;</span> <span class="fu">model_train</span>(age <span class="sc">~</span> smoker <span class="sc">+</span> outcome) </span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="fu">model_plot</span>(Mod1)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 
 <div class="no-row-height column-margin column-container"><div class="cell-output-display">
 <div>
@@ -1215,8 +1215,8 @@ by emit_exercise_markup().-->
 </div></div></div>
 <p><strong>Categorical &amp; quantitative</strong> as in <a href="#fig-cat-quant" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-cat-quant</span></a>.</p>
 <div class="cell page-columns page-full">
-<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>Mod2 <span class="ot">&lt;-</span> Galton <span class="sc">|&gt;</span> <span class="fu">model_train</span>(height <span class="sc">~</span> sex <span class="sc">+</span> mother)</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">model_plot</span>(Mod2)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>Mod2 <span class="ot">&lt;-</span> Galton <span class="sc">|&gt;</span> <span class="fu">model_train</span>(height <span class="sc">~</span> sex <span class="sc">+</span> mother)</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">model_plot</span>(Mod2)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 
 <div class="no-row-height column-margin column-container"><div class="cell-output-display">
 <div>
@@ -1227,8 +1227,8 @@ by emit_exercise_markup().-->
 </div></div></div>
 <p><strong>Quantitative &amp; categorical</strong> as in <a href="#fig-quant-cat" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-quant-cat</span></a>.</p>
 <div class="cell page-columns page-full">
-<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>Mod3 <span class="ot">&lt;-</span> Galton <span class="sc">|&gt;</span> <span class="fu">model_train</span>(height <span class="sc">~</span> mother <span class="sc">+</span> sex)</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">model_plot</span>(Mod3)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>Mod3 <span class="ot">&lt;-</span> Galton <span class="sc">|&gt;</span> <span class="fu">model_train</span>(height <span class="sc">~</span> mother <span class="sc">+</span> sex)</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="fu">model_plot</span>(Mod3)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 
 <div class="no-row-height column-margin column-container"><div class="cell-output-display">
 <div>
@@ -1239,8 +1239,8 @@ by emit_exercise_markup().-->
 </div></div></div>
 <p><strong>Quantitative &amp; quantitative</strong> as in <a href="#fig-quant-quant" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-quant-quant</span></a></p>
 <div class="cell page-columns page-full">
-<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>Mod4 <span class="ot">&lt;-</span> Galton <span class="sc">|&gt;</span> <span class="fu">model_train</span>(height <span class="sc">~</span> mother <span class="sc">+</span> father)</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">model_plot</span>(Mod4)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>Mod4 <span class="ot">&lt;-</span> Galton <span class="sc">|&gt;</span> <span class="fu">model_train</span>(height <span class="sc">~</span> mother <span class="sc">+</span> father)</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="fu">model_plot</span>(Mod4)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 
 <div class="no-row-height column-margin column-container"><div class="cell-output-display">
 <div>

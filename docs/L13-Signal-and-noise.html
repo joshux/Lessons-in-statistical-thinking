@@ -2717,9 +2717,9 @@ by emit_exercise_markup().-->
 <p>By <em>noise</em><a href="Glossary.html#def-noise" class="quarto-xref" target="popup" onclick="window.open('Glossary.html#def-noise', 'popup', 'width=500, height=300'); return false;"><sup><i class="bi bi-card-text"></i></sup></a> we mean a variable that is utterly disconnected from any explanatory variable. We use modeling to separate signal from noise, the signal being the model values and the residuals being the noise.</p>
 <p>To illustrate, we will use a small made-up data set, <code>Nats</code> and train a simple model: <code>GDP ~ pop</code>. Then, by evaluating the model we will get not only the model output (<code>.output</code>) but also the residuals (<code>.resid</code>).</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>Mod_vals <span class="ot">&lt;-</span> Nats <span class="sc">|&gt;</span> </span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">model_train</span>(GDP <span class="sc">~</span> pop) <span class="sc">|&gt;</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">model_eval</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>Mod_vals <span class="ot">&lt;-</span> Nats <span class="sc">|&gt;</span> </span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">model_train</span>(GDP <span class="sc">~</span> pop) <span class="sc">|&gt;</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">model_eval</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Using training data as input to model_eval().</code></pre>
 </div>
@@ -2727,8 +2727,8 @@ by emit_exercise_markup().-->
 <p>Since the model <code>.output</code> is considered the signal, the explanatory variables should completely account for it. In other words, R<sup>2</sup> should be 1.</p>
 <div id="lst-fit-output-pop">
 <div class="cell">
-<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>Mod_vals <span class="sc">|&gt;</span> <span class="fu">model_train</span>(.output <span class="sc">~</span> pop) <span class="sc">|&gt;</span> </span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">R2</span>() <span class="sc">|&gt;</span> <span class="fu">select</span>(Rsquared)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>Mod_vals <span class="sc">|&gt;</span> <span class="fu">model_train</span>(.output <span class="sc">~</span> pop) <span class="sc">|&gt;</span> </span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">R2</span>() <span class="sc">|&gt;</span> <span class="fu">select</span>(Rsquared)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div style="font-family: Monospace;">
 <table class="lightable-minimal caption-top table table-sm table-striped small" data-quarto-postprocess="true">
@@ -2915,7 +2915,7 @@ Enrichment topic&nbsp;13.2: DRAFT: “<em>Adjusted</em>” R<sup>2</sup>
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Learning check&nbsp;13.1
+Tip&nbsp;13.1
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
