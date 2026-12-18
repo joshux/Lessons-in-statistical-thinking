@@ -132,7 +132,7 @@ Instructors <- Grades |>
   summarize(
     iGPA = mean(gradepoint, na.rm = TRUE), 
     nstudents = sum(enroll, na.rm = TRUE), 
-    by = iid
+    .by = iid
     ) 
 Instructors
 ```
